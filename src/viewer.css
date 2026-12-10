@@ -1,0 +1,46 @@
+@font-face { font-family: 'DM Sans'; font-weight: 400; font-display: block; src: url(fonts/dm-sans-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 500; font-display: block; src: url(fonts/dm-sans-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 700; font-display: block; src: url(fonts/dm-sans-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'DM Serif Display'; font-weight: 400; font-display: block; src: url(fonts/dm-serif-display-latin-400-normal.woff2) format('woff2'); }
+
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+
+#viewport { position: fixed; inset: 0; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+
+/* Slide defaults, as in the Slides editor */
+:where(#stage) section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; margin: 0; }
+:where(#stage) section aside { display: none; }
+:where(#stage) :is(h1, h2, h3, p, ul, ol) { margin: 0; }
+:where(#stage) h1 { font-size: 96px; font-weight: 600; }
+:where(#stage) h2 { font-size: 64px; font-weight: 600; }
+:where(#stage) h3 { font-size: 44px; font-weight: 600; }
+:where(#stage) p { font-size: 32px; }
+:where(#stage) img { display: block; }
+
+/* Controls */
+#bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(20, 28, 45, .82); color: #F7F1E6; font: 600 15px/1 'DM Sans', system-ui, sans-serif; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 10; }
+body.ui #bar { opacity: 1; pointer-events: auto; }
+#bar button { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; min-width: 44px; height: 44px; border-radius: 22px; cursor: pointer; padding: 0 12px; }
+#bar button:hover, #bar button:focus-visible { background: rgba(255, 255, 255, .14); outline: none; }
+#bar button[aria-pressed="true"] { background: #E8B341; color: #1D2B45; }
+#count { min-width: 76px; text-align: center; font-variant-numeric: tabular-nums; }
+
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow-y: auto; box-sizing: border-box; padding: 18px 28px 84px; background: #F7F1E6; color: #1D2B45; font: 400 20px/1.45 'DM Sans', system-ui, sans-serif; white-space: pre-line; box-shadow: 0 -10px 30px rgba(0,0,0,.35); transform: translateY(105%); transition: transform .3s; z-index: 9; -webkit-user-select: text; user-select: text; touch-action: pan-y; }
+body.notes #notes { transform: none; }
+#notes b { display: block; font-size: 14px; letter-spacing: 2px; color: #A63D27; margin-bottom: 6px; }
+
+#help { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.6); z-index: 20; }
+body.help #help { display: flex; }
+#help div { background: #F7F1E6; color: #1D2B45; border-radius: 20px; padding: 28px 36px; font: 400 18px/1.7 'DM Sans', system-ui, sans-serif; max-width: 560px; }
+#help h2 { font: 400 32px/1.1 'DM Serif Display', Georgia, serif; margin: 0 0 12px; }
+#help kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: 0 6px; border-radius: 6px; background: #EBDDC4; font: 700 15px/1.6 'DM Sans', system-ui, sans-serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  #stage *, #stage *::before { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
+
+/* city cards: if the text is long, the photo gets shorter instead of the card overflowing */
+:where(#stage) .panel > * { flex-shrink: 0; }
+:where(#stage) .panel > .foto { flex-shrink: 1; min-height: 140px; }

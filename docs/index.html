@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>España y el turismo – Liem y Anton</title>
+<meta name="description" content="Presentación de Liem y Anton: España y el turismo.">
+<meta name="theme-color" content="#1D2B45">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="España y turismo">
+<link rel="preload" href="fonts/dm-serif-display-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'DM Sans'; font-weight: 400; font-display: block; src: url(fonts/dm-sans-latin-400-normal.woff2) format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 500; font-display: block; src: url(fonts/dm-sans-latin-500-normal.woff2) format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-weight: 700; font-display: block; src: url(fonts/dm-sans-latin-700-normal.woff2) format('woff2'); }
+@font-face { font-family: 'DM Serif Display'; font-weight: 400; font-display: block; src: url(fonts/dm-serif-display-latin-400-normal.woff2) format('woff2'); }
+
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+body { -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; touch-action: none; }
+
+#viewport { position: fixed; inset: 0; overflow: hidden; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; overflow: hidden; }
+
+/* Slide defaults, as in the Slides editor */
+:where(#stage) section { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden; margin: 0; }
+:where(#stage) section aside { display: none; }
+:where(#stage) :is(h1, h2, h3, p, ul, ol) { margin: 0; }
+:where(#stage) h1 { font-size: 96px; font-weight: 600; }
+:where(#stage) h2 { font-size: 64px; font-weight: 600; }
+:where(#stage) h3 { font-size: 44px; font-weight: 600; }
+:where(#stage) p { font-size: 32px; }
+:where(#stage) img { display: block; }
+
+/* Controls */
+#bar { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 6px; border-radius: 999px; background: rgba(20, 28, 45, .82); color: #F7F1E6; font: 600 15px/1 'DM Sans', system-ui, sans-serif; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 10; }
+body.ui #bar { opacity: 1; pointer-events: auto; }
+#bar button { appearance: none; border: 0; background: transparent; color: inherit; font: inherit; min-width: 44px; height: 44px; border-radius: 22px; cursor: pointer; padding: 0 12px; }
+#bar button:hover, #bar button:focus-visible { background: rgba(255, 255, 255, .14); outline: none; }
+#bar button[aria-pressed="true"] { background: #E8B341; color: #1D2B45; }
+#count { min-width: 76px; text-align: center; font-variant-numeric: tabular-nums; }
+
+#notes { position: fixed; left: 0; right: 0; bottom: 0; max-height: 38vh; overflow-y: auto; box-sizing: border-box; padding: 18px 28px 84px; background: #F7F1E6; color: #1D2B45; font: 400 20px/1.45 'DM Sans', system-ui, sans-serif; white-space: pre-line; box-shadow: 0 -10px 30px rgba(0,0,0,.35); transform: translateY(105%); transition: transform .3s; z-index: 9; -webkit-user-select: text; user-select: text; touch-action: pan-y; }
+body.notes #notes { transform: none; }
+#notes b { display: block; font-size: 14px; letter-spacing: 2px; color: #A63D27; margin-bottom: 6px; }
+
+#help { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,.6); z-index: 20; }
+body.help #help { display: flex; }
+#help div { background: #F7F1E6; color: #1D2B45; border-radius: 20px; padding: 28px 36px; font: 400 18px/1.7 'DM Sans', system-ui, sans-serif; max-width: 560px; }
+#help h2 { font: 400 32px/1.1 'DM Serif Display', Georgia, serif; margin: 0 0 12px; }
+#help kbd { display: inline-block; min-width: 1.6em; text-align: center; padding: 0 6px; border-radius: 6px; background: #EBDDC4; font: 700 15px/1.6 'DM Sans', system-ui, sans-serif; }
+
+@media (prefers-reduced-motion: reduce) {
+  #stage *, #stage *::before { animation-duration: 1ms !important; animation-delay: 0ms !important; transition-duration: 1ms !important; }
+}
+
+/* city cards: if the text is long, the photo gets shorter instead of the card overflowing */
+:where(#stage) .panel > * { flex-shrink: 0; }
+:where(#stage) .panel > .foto { flex-shrink: 1; min-height: 140px; }
+
+/* ---- deck styles ---- */
+:root {
+  --ink: #1D2B45;
+  --paper: #F7F1E6;
+  --card: #FCF9F3;
+  --sand: #EBDDC4;
+  --terra: #A63D27;
+  --saffron: #E8B341;
+  --sea: #CBDDE1;
+  --muted: #4F5872;
+  --paper-soft: #D3D9E6;
+}
+
+#stage { font-family: 'DM Sans', Arial, sans-serif; color: var(--ink); }
+
+section {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 128px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  counter-increment: page;
+}
+section.sand { background: var(--sand); }
+section.dark { background: var(--ink); color: var(--paper); }
+section.terra { background: var(--terra); color: var(--paper); }
+section.sea { background: var(--sea); }
+section.foot { padding: 128px 128px 160px; }
+
+h1 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 120px; line-height: 1.02; }
+h2 { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; font-size: 72px; line-height: 1.06; }
+h3 { font-family: 'DM Sans', Arial, sans-serif; font-weight: 700; font-size: 32px; line-height: 1.2; }
+p { font-size: 28px; line-height: 1.4; }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--terra); line-height: 1.2; }
+.eyebrow-light { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--saffron); line-height: 1.2; }
+.eyebrow-paper { font-size: 24px; font-weight: 700; letter-spacing: 3px; color: var(--paper); line-height: 1.2; }
+.lead { font-size: 32px; line-height: 1.4; color: var(--muted); }
+.lead-light { font-size: 32px; line-height: 1.4; color: var(--paper-soft); }
+.cap { font-size: 28px; line-height: 1.35; color: var(--muted); }
+.small { font-size: 24px; line-height: 1.35; color: var(--muted); }
+.source { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; line-height: 1.2; color: var(--muted); }
+
+/* Who speaks */
+.habla { position: absolute; left: 128px; top: 52px; font-size: 24px; font-weight: 700; line-height: 1.2; padding: 8px 22px; border-radius: 40px; background: var(--ink); color: var(--paper); white-space: nowrap; }
+.habla.anton { background: var(--saffron); color: var(--ink); }
+.habla.ambos { background: var(--terra); color: var(--paper); }
+.habla.claro { background: var(--paper); color: var(--ink); }
+
+/* Cards and grids */
+.grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+.card { background: var(--card); border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 8px 24px rgba(29,43,69,.08); }
+.card-dark { background: #26375A; border-radius: 24px; padding: 36px 40px; display: flex; flex-direction: column; gap: 12px; }
+.num { font-family: 'DM Serif Display', Georgia, serif; font-size: 72px; line-height: 1; color: var(--terra); }
+.big { font-family: 'DM Serif Display', Georgia, serif; font-size: 120px; line-height: 1; color: var(--ink); }
+.big-terra { font-family: 'DM Serif Display', Georgia, serif; font-size: 120px; line-height: 1; color: var(--terra); }
+.row { display: flex; gap: 32px; }
+.tags { display: flex; gap: 12px; flex-wrap: wrap; }
+.tag { font-size: 24px; font-weight: 700; line-height: 1.2; padding: 6px 18px; border-radius: 30px; background: var(--sand); color: var(--ink); }
+.tag-terra { font-size: 24px; font-weight: 700; line-height: 1.2; padding: 6px 18px; border-radius: 30px; background: var(--terra); color: var(--paper); }
+.bul { font-size: 28px; line-height: 1.38; padding-left: 34px; color: var(--ink); }
+.bul li { margin-bottom: 6px; }
+.bul-lg { font-size: 32px; line-height: 1.38; padding-left: 36px; color: var(--ink); }
+.bul-lg li { margin-bottom: 10px; }
+.bul-light { font-size: 32px; line-height: 1.4; padding-left: 34px; color: var(--paper); }
+.bul-light li { margin-bottom: 10px; }
+
+/* Map slides */
+.mapimg { position: absolute; object-fit: contain; }
+.pill { position: absolute; font-size: 24px; font-weight: 700; line-height: 1.2; padding: 6px 16px; border-radius: 30px; background: var(--card); color: var(--ink); box-shadow: 0 4px 12px rgba(29,43,69,.18); white-space: nowrap; }
+.pill.done { background: var(--ink); color: var(--paper); }
+.pill.now { background: var(--saffron); color: var(--ink); }
+.panel-left { width: 480px; display: flex; flex-direction: column; gap: 14px; }
+.stop { font-size: 28px; line-height: 1.3; color: var(--muted); }
+.stop-done { font-size: 28px; line-height: 1.3; color: var(--ink); }
+.stop-now { font-size: 28px; line-height: 1.3; font-weight: 700; color: var(--terra); }
+.stoplist { display: flex; flex-direction: column; gap: 6px; margin-top: 18px; }
+
+/* Destination panel over the zoomed map */
+.panel { position: absolute; left: 968px; top: 72px; width: 824px; height: 880px; box-sizing: border-box; background: var(--card); border-radius: 28px; padding: 44px 56px; display: flex; flex-direction: column; gap: 16px; box-shadow: 0 24px 60px rgba(29,43,69,.25); animation: panelin 800ms cubic-bezier(.2,.7,.2,1) 300ms both; }
+.panel.swipe { animation: swipein 550ms cubic-bezier(.2,.7,.2,1) both; }
+.sightcat { font-size: 28px; line-height: 1.3; font-weight: 500; color: var(--muted); }
+.desc { font-size: 32px; line-height: 1.4; color: var(--ink); }
+.navbtn { position: absolute; top: 476px; width: 72px; height: 72px; box-sizing: border-box; border-radius: 36px; background: var(--card); color: var(--terra); font-family: 'DM Serif Display', Georgia, serif; font-size: 56px; line-height: 64px; text-align: center; box-shadow: 0 8px 24px rgba(29,43,69,.28); }
+.dots { position: absolute; left: 968px; top: 972px; width: 824px; height: 24px; display: flex; gap: 14px; justify-content: center; align-items: center; }
+.dot { width: 16px; height: 16px; border-radius: 8px; background: #8FA3A8; }
+.dot.on { width: 24px; height: 24px; border-radius: 12px; background: var(--terra); }
+.foto { width: 712px; height: 250px; object-fit: cover; border-radius: 16px; background: var(--sand); }
+.datobox { background: var(--sand); border-radius: 16px; padding: 14px 22px; }
+.dato { font-size: 24px; line-height: 1.4; color: var(--ink); }
+
+/* Cover */
+.cover-photo { position: absolute; left: 1140px; top: 0; width: 780px; height: 1080px; object-fit: cover; }
+.cover-bar { position: absolute; left: 1128px; top: 0; width: 12px; height: 1080px; background: var(--saffron); }
+
+/* Quiz */
+.opt { position: relative; background: var(--card); border-radius: 24px; padding: 32px 44px; display: flex; gap: 24px; align-items: center; box-shadow: 0 8px 24px rgba(29,43,69,.08); }
+.letter { font-family: 'DM Serif Display', Georgia, serif; font-size: 72px; line-height: 1; color: var(--terra); width: 56px; }
+.opttext { font-size: 44px; line-height: 1.3; color: var(--ink); }
+.okbadge { position: absolute; left: 560px; top: -20px; font-size: 24px; font-weight: 700; line-height: 1.2; padding: 6px 18px; border-radius: 30px; background: var(--terra); color: var(--paper); }
+.explica { font-size: 28px; line-height: 1.4; color: var(--ink); background: var(--sand); border-radius: 16px; padding: 18px 28px; }
+
+/* Motion */
+.rise { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+.fadein { animation: fadein 900ms ease-out both; animation-delay: calc(var(--i, 0) * 150ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes swipein { from { opacity: 0; transform: translateX(90px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes panelin { from { opacity: 0; transform: translateX(70px); } to { opacity: 1; transform: translateX(0); } }
+
+.fragment { opacity: 0; transition: opacity 400ms ease-out; }
+.fragment.visible { opacity: 1; }
+
+</style>
+</head>
+<body>
+<div id="viewport" aria-live="polite"><div id="stage"></div></div>
+<template id="slides">
+<section data-id="portada" lang="es" class="dark" data-transition="fade" style="justify-content:center; gap:32px">
+<img class="cover-photo fadein" src="img/e8df4ac109547fa21ba3eb7cedadea14.jpg" alt="Plaza de España de Sevilla al atardecer">
+<div class="cover-bar"></div>
+<p class="habla ambos">Hablan: Liem y Anton</p>
+<p class="eyebrow-light rise" style="--i:0">ESPAÑOL · Q2 · 2026</p>
+<h1 class="rise" style="--i:1;width:920px;translate:0 1px">España y el turismo</h1>
+<p class="lead-light rise" style="--i:2; width:880px">Economía, cultura, sostenibilidad y ocio: un viaje por ocho destinos</p>
+<p class="rise" style="--i:3; font-size:32px; font-weight:700; color:#F7F1E6; margin-top:24px">Liem y Anton</p>
+<aside>HABLAN: LIEM Y ANTON
+• Liem: «¡Hola a todos! Somos Liem y Anton.»
+• Anton: «Hoy os presentamos el tema: España y el turismo.»
+• Liem: explicar el plan en una frase: primero cifras y tipos de turismo, después un viaje por el mapa de España, al final ventajas, problemas y un pequeño quiz.
+• Anton: «La foto es la Plaza de España de Sevilla, ¡una de nuestras paradas!»
+Consejo: mirar al público, no leer la diapositiva.</aside>
+</section>
+<section data-id="indice" lang="es" data-transition="fade">
+<p class="habla">Habla: Liem</p>
+<p class="eyebrow">ÍNDICE</p>
+<h2>¿De qué vamos a hablar?</h2>
+<div class="grid4" style="flex:1"><div class="card rise" style="--i:0; justify-content:space-between"><p class="num">01</p><h3>España en cifras</h3></div><div class="card rise" style="--i:1; justify-content:space-between"><p class="num">02</p><h3>¿Por qué España?</h3></div><div class="card rise" style="--i:2; justify-content:space-between"><p class="num">03</p><h3>Tipos de turismo</h3></div><div class="card rise" style="--i:3; justify-content:space-between"><p class="num">04</p><h3>La ruta: 8 destinos</h3></div><div class="card rise" style="--i:4; justify-content:space-between"><p class="num">05</p><h3>Ventajas y desventajas</h3></div><div class="card rise" style="--i:5; justify-content:space-between"><p class="num">06</p><h3>Turismofobia</h3></div><div class="card rise" style="--i:6; justify-content:space-between"><p class="num">07</p><h3>Sostenibilidad</h3></div><div class="card rise" style="--i:7; justify-content:space-between"><p class="num">08</p><h3>Mini-quiz</h3></div></div>
+<aside>HABLA: LIEM
+• «Este es el plan de nuestra presentación.»
+• Primero unas cifras y las razones por las que tantos turistas eligen España.
+• Después los tipos de turismo y nuestra ruta por ocho destinos en el mapa.
+• Al final: ventajas, desventajas, turismofobia, sostenibilidad… y un mini-quiz para vosotros.</aside>
+</section>
+<section data-id="cifras" lang="es" class="foot" data-transition="fade">
+<p class="habla">Habla: Liem</p>
+<p class="eyebrow">ESPAÑA EN CIFRAS</p>
+<h2>Un país hecho para viajar</h2>
+<div class="grid2"><div class="card rise" style="--i:0; gap:10px"><p class="big">96,8 M</p><p class="cap">turistas internacionales en 2025 (récord, +3,2 %)</p></div><div class="card rise" style="--i:1; gap:10px"><p class="big">134.712 M€</p><p class="cap">gastaron estos turistas en 2025 (+6,8 %)</p></div><div class="card rise" style="--i:2; gap:10px"><p class="big">13 %</p><p class="cap">del PIB español viene del turismo (2025)</p></div><div class="card rise" style="--i:3; gap:10px"><p class="big">2,7 M</p><p class="cap">puestos de trabajo: el 12,3 % del empleo (2024)</p></div></div>
+<p class="source">Fuentes: INE – FRONTUR y EGATUR (feb. 2026); INE – Cuenta Satélite del Turismo 2024 (dic. 2025); Exceltur (ene. 2026).</p>
+<aside>HABLA: LIEM
+• «Primero, algunos números para entender la importancia del turismo.»
+• En 2025 llegaron casi 97 millones de turistas internacionales: récord histórico (España tiene unos 49 millones de habitantes).
+• Gastaron 134.712 millones de euros, un 6,8 % más que en 2024: crece más el gasto que el número de turistas.
+• El turismo es aproximadamente el 13 % del PIB (estimación de Exceltur).
+• Y da trabajo a unos 2,7 millones de personas: más de uno de cada diez empleos.
+• Transición: «¿Pero por qué viene tanta gente? Anton…»</aside>
+</section>
+<section data-id="razones" lang="es" class="sand" data-transition="fade">
+<p class="habla anton">Habla: Anton</p>
+<p class="eyebrow">¿POR QUÉ ESPAÑA?</p>
+<h2>Seis razones para viajar a España</h2>
+<div class="grid3"><div class="card rise" style="--i:0"><p class="num">01</p><h3>Clima</h3><p class="cap">Casi 3.000 horas de sol al año.</p></div><div class="card rise" style="--i:1"><p class="num">02</p><h3>Gastronomía</h3><p class="cap">Tapas, paella, jamón y dieta mediterránea.</p></div><div class="card rise" style="--i:2"><p class="num">03</p><h3>Fiestas</h3><p class="cap">Carnavales, Fallas, Semana Santa, San Fermín.</p></div><div class="card rise" style="--i:3"><p class="num">04</p><h3>Paisaje</h3><p class="cap">Playas, montañas, islas y hasta desiertos.</p></div><div class="card rise" style="--i:4"><p class="num">05</p><h3>Hospitalidad</h3><p class="cap">Gente abierta y vida en la calle.</p></div><div class="card rise" style="--i:5"><p class="num">06</p><h3>Deporte</h3><p class="cap">Fútbol, maratones, surf y senderismo.</p></div></div>
+<aside>HABLA: ANTON
+• «¿Por qué España es tan popular? Tenemos seis razones.»
+• Clima: casi 3.000 horas de sol al año; perfecto para escapar del frío del norte de Europa.
+• Gastronomía: tapas, paella, jamón… la dieta mediterránea es famosa en todo el mundo.
+• Fiestas: los carnavales de Canarias y Cádiz, las Fallas, la Semana Santa, San Fermín en Pamplona.
+• Paisaje: playa y montaña en el mismo país; hasta un desierto en Almería.
+• Hospitalidad y deporte: la gente es abierta, y el fútbol o los maratones también atraen turistas.
+• Transición: «Según el motivo del viaje hay diferentes tipos de turismo. Liem…»</aside>
+</section>
+<section data-id="tipos1" lang="es" data-transition="fade">
+<p class="habla">Habla: Liem</p>
+<p class="eyebrow">TIPOS DE TURISMO · 1/2</p>
+<h2>¿Cómo viajamos?</h2>
+<div class="grid3" style="flex:1"><div class="card rise" style="--i:0; gap:20px"><p class="num">01</p><p class="tag-terra" style="align-self:flex-start">Turismo de masas</p><p style="font-size:32px; line-height:1.38; color:#1D2B45">Viajes de muchas personas al mismo destino y en la misma época.</p><div style="flex:1"></div><div class="datobox"><p class="dato" style="font-size:28px"><b>Ejemplo:</b> Mallorca o Benidorm en verano.</p></div></div><div class="card rise" style="--i:1; gap:20px"><p class="num">02</p><p class="tag-terra" style="align-self:flex-start">Turismo cultural</p><p style="font-size:32px; line-height:1.38; color:#1D2B45">Visitar un lugar para conocer y disfrutar de su historia y su arte.</p><div style="flex:1"></div><div class="datobox"><p class="dato" style="font-size:28px"><b>Ejemplo:</b> Granada, Madrid, Sevilla.</p></div></div><div class="card rise" style="--i:2; gap:20px"><p class="num">03</p><p class="tag-terra" style="align-self:flex-start">Turismo religioso</p><p style="font-size:32px; line-height:1.38; color:#1D2B45">Los viajeros se desplazan motivados por la fe y la piedad.</p><div style="flex:1"></div><div class="datobox"><p class="dato" style="font-size:28px"><b>Ejemplo:</b> el Camino de Santiago.</p></div></div></div>
+<aside>HABLA: LIEM
+• «Hay muchos tipos de turismo. Os presentamos seis.»
+• Turismo de masas: mucha gente en el mismo sitio al mismo tiempo, normalmente sol y playa.
+• Turismo cultural: el objetivo es conocer la historia, los monumentos y el arte.
+• Turismo religioso: viajar por la fe, el mejor ejemplo es el Camino de Santiago.
+• Transición: «Anton os presenta los otros tres.»</aside>
+</section>
+<section data-id="tipos2" lang="es" data-transition="fade">
+<p class="habla anton">Habla: Anton</p>
+<p class="eyebrow">TIPOS DE TURISMO · 2/2</p>
+<h2>Otras formas de viajar</h2>
+<div class="grid3" style="flex:1"><div class="card rise" style="--i:0; gap:20px"><p class="num">04</p><p class="tag-terra" style="align-self:flex-start">Turismo rural</p><p style="font-size:32px; line-height:1.38; color:#1D2B45">Turismo en zonas rurales que permite conocer la vida tradicional.</p><div style="flex:1"></div><div class="datobox"><p class="dato" style="font-size:28px"><b>Ejemplo:</b> Asturias y los Picos de Europa.</p></div></div><div class="card rise" style="--i:1; gap:20px"><p class="num">05</p><p class="tag-terra" style="align-self:flex-start">Turismo activo</p><p style="font-size:32px; line-height:1.38; color:#1D2B45">Los viajeros realizan actividades físicas, p. ej. deporte.</p><div style="flex:1"></div><div class="datobox"><p class="dato" style="font-size:28px"><b>Ejemplo:</b> senderismo en el Teide, surf en Cantabria.</p></div></div><div class="card rise" style="--i:2; gap:20px"><p class="num">06</p><p class="tag-terra" style="align-self:flex-start">Turismo de salud</p><p style="font-size:32px; line-height:1.38; color:#1D2B45">Viaje con el objetivo de recibir un tratamiento médico o de bienestar.</p><div style="flex:1"></div><div class="datobox"><p class="dato" style="font-size:28px"><b>Ejemplo:</b> los balnearios de Galicia.</p></div></div></div>
+<aside>HABLA: ANTON
+• Turismo rural: casas rurales, pueblos pequeños, la vida tradicional del campo.
+• Turismo activo: deporte y aventura, por ejemplo senderismo o surf.
+• Turismo de salud: balnearios, termas o tratamientos médicos.
+• Transición: «Ahora vamos a ver todo esto en el mapa. ¡Empieza nuestra ruta!»</aside>
+</section>
+<section data-id="mapa0" lang="es" class="sea" data-transition="magic" style="gap:14px">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España con chinchetas en las ocho paradas de la ruta" style="left:650px; top:56px; width:1140px; height:969px">
+<p data-magic="p-madrid" class="pill now" style="left:1171px; top:386px">1 · Madrid</p>
+<p data-magic="p-santiago" class="pill" style="left:808px; top:145px">2 · Santiago</p>
+<p data-magic="p-barcelona" class="pill" style="left:1612px; top:291px">3 · Barcelona</p>
+<p data-magic="p-palma" class="pill" style="left:1648px; top:469px">4 · Palma</p>
+<p data-magic="p-valencia" class="pill" style="left:1179px; top:479px">5 · Valencia</p>
+<p data-magic="p-granada" class="pill" style="left:1179px; top:703px">6 · Granada</p>
+<p data-magic="p-sevilla" class="pill" style="left:772px; top:683px">7 · Sevilla</p>
+<p data-magic="p-tenerife" class="pill" style="left:780px; top:916px">8 · Tenerife</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<p class="eyebrow">NUESTRA RUTA · PARADA 1 DE 8</p>
+<p class="cap" style="margin-top:12px">Próxima parada:</p>
+<h2 style="width:480px">Madrid</h2>
+<div class="stoplist" style="width:480px">
+<p class="stop-now">→ 1 · Madrid</p>
+<p class="stop">2 · Santiago de Compostela</p>
+<p class="stop">3 · Barcelona</p>
+<p class="stop">4 · Palma de Mallorca</p>
+<p class="stop">5 · Valencia</p>
+<p class="stop">6 · Granada</p>
+<p class="stop">7 · Sevilla</p>
+<p class="stop">8 · Tenerife</p>
+</div>
+<aside>HABLA: ANTON
+• «Ahora empieza nuestro viaje por España.»
+• Explicar el mapa: cada chincheta es una parada; vamos a hacer zoom en cada lugar y después volvemos al mapa.
+• Las paradas: Madrid, Santiago, Barcelona, Palma, Valencia, Granada, Sevilla y Tenerife.
+• Cada destino representa un tipo de turismo diferente.
+• «Empezamos en el centro: Madrid.» (clic → zoom)</aside>
+</section>
+<section data-id="madrid" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Madrid" style="left:-992px; top:-541px; width:3420px; height:2908px">
+<p data-magic="p-madrid" class="pill now" style="left:550px; top:501px">1 · Madrid</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<div class="panel">
+<p class="eyebrow">PARADA 1 · COMUNIDAD DE MADRID</p>
+<h2>Madrid</h2>
+<div class="tags"><p class="tag">Turismo cultural</p><p class="tag">Turismo urbano</p></div>
+<img class="foto" src="img/6f5f63b9209dc1dc4a55912817c36531.jpg" alt="Fachada del Museo del Prado en Madrid">
+<ul class="bul"><li>Museo del Prado: obras de Velázquez y Goya, p. ej. «Las Meninas».</li><li>Palacio Real y Parque del Retiro, Patrimonio Mundial desde 2021.</li><li>Parque El Capricho: un jardín romántico del siglo XVIII, poco conocido.</li></ul>
+<div class="datobox"><p class="dato"><b>Dato:</b> el turismo aporta el 8,7 % del PIB de la Comunidad de Madrid (2025, Exceltur).</p></div>
+</div>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+<aside>HABLA: ANTON
+• «Nuestra primera parada es la capital: Madrid.»
+• Turismo cultural: el Museo del Prado es uno de los museos de arte más importantes del mundo (Velázquez, Goya).
+• El Palacio Real y el Retiro: desde 2021 son Patrimonio Mundial de la UNESCO.
+• Consejo personal: el Parque El Capricho, un jardín romántico del siglo XVIII que pocos turistas conocen.
+• Dato: el turismo aporta el 8,7 % del PIB de la región.
+• Clic en la flecha → más lugares de Madrid.</aside>
+</section>
+<section data-id="madrid2" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Madrid" style="left:-992px; top:-541px; width:3420px; height:2908px">
+<p data-magic="p-madrid" class="pill now" style="left:550px; top:501px">1 · Madrid</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<div class="panel swipe">
+<p class="eyebrow">PARADA 1 · LUGAR 2 DE 3</p>
+<h2>Palacio Real</h2>
+<p class="sightcat">Palacio · Centro de Madrid</p>
+<img class="foto" src="img/de7942aae82e3ba52a321320c88cd800.jpg" alt="Fachada del Palacio Real de Madrid">
+<p class="desc">Residencia oficial del Rey; hoy se usa para ceremonias.</p>
+<ul class="bul"><li>Visitar los salones y la Armería Real.</li><li>Pasear por los Jardines de Sabatini.</li></ul>
+<div style="flex:1"></div>
+<div class="datobox"><p class="dato"><b>Dato:</b> Tiene más de 3.000 salas.</p></div>
+</div>
+<p class="navbtn" style="left:932px">‹</p>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot"></div><div class="dot on"></div><div class="dot"></div></div>
+<aside>HABLA: ANTON
+• «Segundo lugar en Madrid: el Palacio Real.»
+• Es la residencia oficial del Rey, pero la familia real vive en otro sitio; aquí hay ceremonias.
+• Se pueden visitar los salones y la Armería Real; al lado están los Jardines de Sabatini y la Almudena.
+• Dato: más de 3.000 salas.
+• Clic en la flecha → siguiente lugar.</aside>
+</section>
+<section data-id="madrid3" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Madrid" style="left:-992px; top:-541px; width:3420px; height:2908px">
+<p data-magic="p-madrid" class="pill now" style="left:550px; top:501px">1 · Madrid</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<div class="panel swipe">
+<p class="eyebrow">PARADA 1 · LUGAR 3 DE 3</p>
+<h2>Parque del Retiro</h2>
+<p class="sightcat">Parque · Centro de Madrid</p>
+<img class="foto" src="img/91be35880790f0b87c418c43f57f4131.jpg" alt="Barcas en el Estanque Grande del Retiro">
+<p class="desc">El gran parque de Madrid: antes jardín de los reyes, hoy de todos.</p>
+<ul class="bul"><li>Remar en barca en el Estanque Grande.</li><li>Ver el Palacio de Cristal (1887).</li></ul>
+<div style="flex:1"></div>
+<div class="datobox"><p class="dato"><b>Dato:</b> Patrimonio Mundial de la UNESCO desde 2021.</p></div>
+</div>
+<p class="navbtn" style="left:932px">‹</p>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot on"></div></div>
+<aside>HABLA: ANTON
+• «Ahora vamos al Retiro, el parque más famoso de Madrid.»
+• Antes era un jardín privado de los reyes; hoy es un parque público.
+• Actividades: remar en el Estanque Grande, ver el Palacio de Cristal, deporte los domingos.
+• Dato: Patrimonio Mundial desde 2021.
+• Transición: «Y ahora volvemos al mapa… Liem nos lleva al noroeste.»
+• Clic → volvemos al mapa de España.</aside>
+</section>
+<section data-id="mapa1" lang="es" class="sea" data-transition="magic" style="gap:14px">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España con chinchetas en las ocho paradas de la ruta" style="left:650px; top:56px; width:1140px; height:969px">
+<p data-magic="p-madrid" class="pill done" style="left:1171px; top:386px">1 · Madrid</p>
+<p data-magic="p-santiago" class="pill now" style="left:808px; top:145px">2 · Santiago</p>
+<p data-magic="p-barcelona" class="pill" style="left:1612px; top:291px">3 · Barcelona</p>
+<p data-magic="p-palma" class="pill" style="left:1648px; top:469px">4 · Palma</p>
+<p data-magic="p-valencia" class="pill" style="left:1179px; top:479px">5 · Valencia</p>
+<p data-magic="p-granada" class="pill" style="left:1179px; top:703px">6 · Granada</p>
+<p data-magic="p-sevilla" class="pill" style="left:772px; top:683px">7 · Sevilla</p>
+<p data-magic="p-tenerife" class="pill" style="left:780px; top:916px">8 · Tenerife</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<p class="eyebrow">NUESTRA RUTA · PARADA 2 DE 8</p>
+<p class="cap" style="margin-top:12px">Próxima parada:</p>
+<h2 style="width:480px">Santiago de Compostela</h2>
+<div class="stoplist" style="width:480px">
+<p class="stop-done">1 · Madrid</p>
+<p class="stop-now">→ 2 · Santiago de Compostela</p>
+<p class="stop">3 · Barcelona</p>
+<p class="stop">4 · Palma de Mallorca</p>
+<p class="stop">5 · Valencia</p>
+<p class="stop">6 · Granada</p>
+<p class="stop">7 · Sevilla</p>
+<p class="stop">8 · Tenerife</p>
+</div>
+<aside>HABLA: LIEM
+• Breve repaso: acabamos de ver Madrid.
+• Señalar la chincheta: la próxima parada es Santiago de Compostela (Galicia).
+• Clic → zoom en el destino.</aside>
+</section>
+<section data-id="santiago" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Santiago de Compostela" style="left:98px; top:182px; width:3420px; height:2908px">
+<p data-magic="p-santiago" class="pill now" style="left:550px; top:501px">2 · Santiago</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<div class="panel">
+<p class="eyebrow">PARADA 2 · GALICIA</p>
+<h2>Santiago de Compostela</h2>
+<div class="tags"><p class="tag">Turismo religioso</p><p class="tag">Turismo activo</p></div>
+<img class="foto" src="img/e6bfad62a25c5ade58fc577b31778c47.jpg" alt="Catedral de Santiago de Compostela desde la Plaza del Obradoiro">
+<ul class="bul"><li>Catedral de Santiago: meta del Camino y tumba del apóstol Santiago.</li><li>Se llega a pie o en bici: para la Compostela, mínimo 100 km a pie.</li><li>Ciudad vieja: Patrimonio Mundial de la UNESCO desde 1985.</li></ul>
+<div class="datobox"><p class="dato"><b>Dato:</b> récord en 2025 con 530.987 peregrinos con la Compostela. En 2027 hay Año Santo (Xacobeo).</p></div>
+</div>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot on"></div><div class="dot"></div></div>
+<aside>HABLA: LIEM
+• «Segunda parada: Santiago de Compostela, en Galicia.»
+• Ejemplo perfecto de turismo religioso: el Camino de Santiago termina en la catedral, donde está la tumba del apóstol.
+• Pero no todos van por la fe: muchos lo hacen por deporte o aventura, también es turismo activo.
+• La Compostela es el certificado: hay que caminar al menos los últimos 100 km (o 200 km en bici).
+• Dato: 530.987 peregrinos en 2025, récord histórico. 2027 es Año Santo: se esperan todavía más.
+• Clic en la flecha → más lugares de Santiago de Compostela.</aside>
+</section>
+<section data-id="santiago2" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Santiago de Compostela" style="left:98px; top:182px; width:3420px; height:2908px">
+<p data-magic="p-santiago" class="pill now" style="left:550px; top:501px">2 · Santiago</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<div class="panel swipe">
+<p class="eyebrow">PARADA 2 · LUGAR 2 DE 2</p>
+<h2>El Botafumeiro</h2>
+<p class="sightcat">Tradición · Catedral de Santiago</p>
+<img class="foto" src="img/2f6d92be5f9cf999cd10ab6361c31750.jpg" alt="El Botafumeiro en la catedral de Santiago">
+<p class="desc">Incensario gigante que «vuela» por la catedral, movido por ocho hombres.</p>
+<ul class="bul"><li>Verlo en misas especiales.</li><li>Ver también el Pórtico de la Gloria.</li></ul>
+<div style="flex:1"></div>
+<div class="datobox"><p class="dato"><b>Dato:</b> Pesa más de 50 kilos.</p></div>
+</div>
+<p class="navbtn" style="left:932px">‹</p>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot"></div><div class="dot on"></div></div>
+<aside>HABLA: LIEM
+• «Dentro de la catedral hay algo espectacular: el Botafumeiro.»
+• Es un incensario enorme; ocho hombres, los tiraboleiros, lo hacen volar por la nave.
+• También muy importante: el Pórtico de la Gloria, una obra maestra del románico.
+• Dato: pesa más de 50 kilos.
+• Transición: «Del Atlántico nos vamos al Mediterráneo: Anton, ¡a Barcelona!»
+• Clic → volvemos al mapa de España.</aside>
+</section>
+<section data-id="mapa2" lang="es" class="sea" data-transition="magic" style="gap:14px">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España con chinchetas en las ocho paradas de la ruta" style="left:650px; top:56px; width:1140px; height:969px">
+<p data-magic="p-madrid" class="pill done" style="left:1171px; top:386px">1 · Madrid</p>
+<p data-magic="p-santiago" class="pill done" style="left:808px; top:145px">2 · Santiago</p>
+<p data-magic="p-barcelona" class="pill now" style="left:1612px; top:291px">3 · Barcelona</p>
+<p data-magic="p-palma" class="pill" style="left:1648px; top:469px">4 · Palma</p>
+<p data-magic="p-valencia" class="pill" style="left:1179px; top:479px">5 · Valencia</p>
+<p data-magic="p-granada" class="pill" style="left:1179px; top:703px">6 · Granada</p>
+<p data-magic="p-sevilla" class="pill" style="left:772px; top:683px">7 · Sevilla</p>
+<p data-magic="p-tenerife" class="pill" style="left:780px; top:916px">8 · Tenerife</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<p class="eyebrow">NUESTRA RUTA · PARADA 3 DE 8</p>
+<p class="cap" style="margin-top:12px">Próxima parada:</p>
+<h2 style="width:480px">Barcelona</h2>
+<div class="stoplist" style="width:480px">
+<p class="stop-done">1 · Madrid</p>
+<p class="stop-done">2 · Santiago de Compostela</p>
+<p class="stop-now">→ 3 · Barcelona</p>
+<p class="stop">4 · Palma de Mallorca</p>
+<p class="stop">5 · Valencia</p>
+<p class="stop">6 · Granada</p>
+<p class="stop">7 · Sevilla</p>
+<p class="stop">8 · Tenerife</p>
+</div>
+<aside>HABLA: ANTON
+• Breve repaso: acabamos de ver Santiago de Compostela.
+• Señalar la chincheta: la próxima parada es Barcelona (Cataluña).
+• Clic → zoom en el destino.</aside>
+</section>
+<section data-id="barcelona" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Barcelona" style="left:-2313px; top:-255px; width:3420px; height:2908px">
+<p data-magic="p-barcelona" class="pill now" style="left:550px; top:501px">3 · Barcelona</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<div class="panel">
+<p class="eyebrow">PARADA 3 · CATALUÑA</p>
+<h2>Barcelona</h2>
+<div class="tags"><p class="tag">Turismo urbano</p><p class="tag">Sol y playa</p><p class="tag">Turismo de masas</p></div>
+<img class="foto" src="img/9a8dd4b9a2fca94173a6ab02d3bdd938.jpg" alt="Torres de la Sagrada Familia en Barcelona">
+<ul class="bul"><li>Sagrada Familia de Gaudí: desde 2026, la iglesia más alta del mundo (172,5 m).</li><li>Park Güell, Las Ramblas y el Mercat de la Boqueria.</li><li>Problema: la masificación; en 2024 hubo protestas vecinales contra el turismo.</li></ul>
+<div class="datobox"><p class="dato"><b>Dato:</b> Barcelona no renovará las licencias de unos 10.000 pisos turísticos: caducan en noviembre de 2028.</p></div>
+</div>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot on"></div><div class="dot"></div><div class="dot"></div></div>
+<aside>HABLA: ANTON
+• «Tercera parada: Barcelona, la ciudad de Gaudí.»
+• La Sagrada Familia: en febrero de 2026 se terminó la torre de Jesucristo; con 172,5 m es la iglesia más alta del mundo.
+• Otros lugares famosos: Park Güell, Las Ramblas, la Boqueria.
+• Pero Barcelona también es el ejemplo del turismo de masas: en 2024 los vecinos protestaron (¡con pistolas de agua!).
+• Medida: las licencias de unos 10.000 pisos turísticos caducan en noviembre de 2028.
+• Clic en la flecha → más lugares de Barcelona.</aside>
+</section>
+<section data-id="barcelona2" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Barcelona" style="left:-2313px; top:-255px; width:3420px; height:2908px">
+<p data-magic="p-barcelona" class="pill now" style="left:550px; top:501px">3 · Barcelona</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<div class="panel swipe">
+<p class="eyebrow">PARADA 3 · LUGAR 2 DE 3</p>
+<h2>Park Güell</h2>
+<p class="sightcat">Parque · Antoni Gaudí</p>
+<img class="foto" src="img/c92522572a7d4541f10a69d4fdc1a135.jpg" alt="El dragón de mosaico del Park Güell">
+<p class="desc">Parque de colores de Gaudí con vistas a la ciudad y al mar.</p>
+<ul class="bul"><li>Hacerse una foto con el dragón de mosaico.</li><li>Sentarse en el banco ondulado.</li></ul>
+<div style="flex:1"></div>
+<div class="datobox"><p class="dato"><b>Dato:</b> Aforo limitado: hay que comprar la entrada con hora.</p></div>
+</div>
+<p class="navbtn" style="left:932px">‹</p>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot"></div><div class="dot on"></div><div class="dot"></div></div>
+<aside>HABLA: ANTON
+• «Otra obra de Gaudí: el Park Güell.»
+• Es un parque de colores con mosaicos; lo más famoso es el dragón.
+• Desde arriba se ve toda Barcelona y el mar.
+• Dato: la entrada tiene aforo limitado, una medida contra la masificación.
+• Clic en la flecha → siguiente lugar.</aside>
+</section>
+<section data-id="barcelona3" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Barcelona" style="left:-2313px; top:-255px; width:3420px; height:2908px">
+<p data-magic="p-barcelona" class="pill now" style="left:550px; top:501px">3 · Barcelona</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<div class="panel swipe">
+<p class="eyebrow">PARADA 3 · LUGAR 3 DE 3</p>
+<h2>La Boqueria</h2>
+<p class="sightcat">Mercado · Las Ramblas</p>
+<img class="foto" src="img/c249dbae12aab6b9385fa644305f94a7.jpg" alt="Puesto de frutas y verduras en la Boqueria">
+<p class="desc">El mercado más famoso de Barcelona, en medio de Las Ramblas.</p>
+<ul class="bul"><li>Probar zumos de fruta y jamón.</li><li>Cuidado con los carteristas.</li></ul>
+<div style="flex:1"></div>
+<div class="datobox"><p class="dato"><b>Dato:</b> Las Ramblas miden algo más de un kilómetro.</p></div>
+</div>
+<p class="navbtn" style="left:932px">‹</p>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot on"></div></div>
+<aside>HABLA: ANTON
+• «Las Ramblas: el paseo más famoso de la ciudad.»
+• Va desde la Plaça de Catalunya hasta el puerto.
+• En la Boqueria se pueden probar zumos, fruta y jamón.
+• Pero también es un lugar muy masificado; cuidado con los carteristas.
+• Transición: «Cruzamos el mar: Liem nos lleva a Mallorca.»
+• Clic → volvemos al mapa de España.</aside>
+</section>
+<section data-id="mapa3" lang="es" class="sea" data-transition="magic" style="gap:14px">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España con chinchetas en las ocho paradas de la ruta" style="left:650px; top:56px; width:1140px; height:969px">
+<p data-magic="p-madrid" class="pill done" style="left:1171px; top:386px">1 · Madrid</p>
+<p data-magic="p-santiago" class="pill done" style="left:808px; top:145px">2 · Santiago</p>
+<p data-magic="p-barcelona" class="pill done" style="left:1612px; top:291px">3 · Barcelona</p>
+<p data-magic="p-palma" class="pill now" style="left:1648px; top:469px">4 · Palma</p>
+<p data-magic="p-valencia" class="pill" style="left:1179px; top:479px">5 · Valencia</p>
+<p data-magic="p-granada" class="pill" style="left:1179px; top:703px">6 · Granada</p>
+<p data-magic="p-sevilla" class="pill" style="left:772px; top:683px">7 · Sevilla</p>
+<p data-magic="p-tenerife" class="pill" style="left:780px; top:916px">8 · Tenerife</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<p class="eyebrow">NUESTRA RUTA · PARADA 4 DE 8</p>
+<p class="cap" style="margin-top:12px">Próxima parada:</p>
+<h2 style="width:480px">Palma de Mallorca</h2>
+<div class="stoplist" style="width:480px">
+<p class="stop-done">1 · Madrid</p>
+<p class="stop-done">2 · Santiago de Compostela</p>
+<p class="stop-done">3 · Barcelona</p>
+<p class="stop-now">→ 4 · Palma de Mallorca</p>
+<p class="stop">5 · Valencia</p>
+<p class="stop">6 · Granada</p>
+<p class="stop">7 · Sevilla</p>
+<p class="stop">8 · Tenerife</p>
+</div>
+<aside>HABLA: LIEM
+• Breve repaso: acabamos de ver Barcelona.
+• Señalar la chincheta: la próxima parada es Palma de Mallorca (Illes Balears).
+• Clic → zoom en el destino.</aside>
+</section>
+<section data-id="palma" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Palma de Mallorca" style="left:-2421px; top:-789px; width:3420px; height:2908px">
+<p data-magic="p-palma" class="pill now" style="left:550px; top:501px">4 · Palma</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<div class="panel">
+<p class="eyebrow">PARADA 4 · ILLES BALEARS</p>
+<h2>Palma de Mallorca</h2>
+<div class="tags"><p class="tag">Sol y playa</p><p class="tag">Turismo de masas</p></div>
+<img class="foto" src="img/3ac46b8c5db57d6c10ffb086c9e695f4.jpg" alt="Catedral de Palma de Mallorca junto al mar">
+<ul class="bul"><li>Catedral de Palma (La Seu): gótica y justo al lado del mar.</li><li>Calas y playas: el clásico turismo de «sol y playa».</li><li>Protestas en 2024: «Menys turisme, més vida» (menos turismo, más vida).</li></ul>
+<div class="datobox"><p class="dato"><b>Dato:</b> Baleares, 2.ª comunidad más visitada: 15,5 millones de turistas internacionales hasta noviembre de 2025.</p></div>
+</div>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot on"></div><div class="dot"></div></div>
+<aside>HABLA: LIEM
+• «Cuarta parada: Palma, la capital de Mallorca, en las Islas Baleares.»
+• La catedral La Seu es gótica y está directamente junto al mar.
+• Mallorca es el símbolo del turismo de sol y playa, y también del turismo de masas.
+• Consecuencia: en 2024 miles de personas protestaron con el lema «Menys turisme, més vida» (en catalán: menos turismo, más vida).
+• Dato: 15,5 millones de turistas internacionales en Baleares hasta noviembre de 2025.
+• Clic en la flecha → más lugares de Palma de Mallorca.</aside>
+</section>
+<section data-id="palma2" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Palma de Mallorca" style="left:-2421px; top:-789px; width:3420px; height:2908px">
+<p data-magic="p-palma" class="pill now" style="left:550px; top:501px">4 · Palma</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<div class="panel swipe">
+<p class="eyebrow">PARADA 4 · LUGAR 2 DE 2</p>
+<h2>Serra de Tramuntana</h2>
+<p class="sightcat">Montañas · Noroeste de Mallorca</p>
+<img class="foto" src="img/a1d23f99569eed9e2130ec71ad927143.jpg" alt="Puig d’Alaró en la Serra de Tramuntana">
+<p class="desc">Montañas junto al mar con pueblos de piedra como Valldemossa.</p>
+<ul class="bul"><li>Senderismo por la ruta GR 221.</li><li>Ir a Sóller en el tren de madera.</li></ul>
+<div style="flex:1"></div>
+<div class="datobox"><p class="dato"><b>Dato:</b> Patrimonio Mundial (paisaje cultural) desde 2011.</p></div>
+</div>
+<p class="navbtn" style="left:932px">‹</p>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot"></div><div class="dot on"></div></div>
+<aside>HABLA: LIEM
+• «Mallorca no es solo playa: la Serra de Tramuntana.»
+• Son montañas junto al mar, con pueblos bonitos como Valldemossa.
+• Es Patrimonio Mundial desde 2011; ideal para turismo activo y rural.
+• Dato: el tren de madera a Sóller funciona desde 1912.
+• Transición: «Volvemos a la península: Anton, ¿qué hay en Valencia?»
+• Clic → volvemos al mapa de España.</aside>
+</section>
+<section data-id="mapa4" lang="es" class="sea" data-transition="magic" style="gap:14px">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España con chinchetas en las ocho paradas de la ruta" style="left:650px; top:56px; width:1140px; height:969px">
+<p data-magic="p-madrid" class="pill done" style="left:1171px; top:386px">1 · Madrid</p>
+<p data-magic="p-santiago" class="pill done" style="left:808px; top:145px">2 · Santiago</p>
+<p data-magic="p-barcelona" class="pill done" style="left:1612px; top:291px">3 · Barcelona</p>
+<p data-magic="p-palma" class="pill done" style="left:1648px; top:469px">4 · Palma</p>
+<p data-magic="p-valencia" class="pill now" style="left:1179px; top:479px">5 · Valencia</p>
+<p data-magic="p-granada" class="pill" style="left:1179px; top:703px">6 · Granada</p>
+<p data-magic="p-sevilla" class="pill" style="left:772px; top:683px">7 · Sevilla</p>
+<p data-magic="p-tenerife" class="pill" style="left:780px; top:916px">8 · Tenerife</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<p class="eyebrow">NUESTRA RUTA · PARADA 5 DE 8</p>
+<p class="cap" style="margin-top:12px">Próxima parada:</p>
+<h2 style="width:480px">Valencia</h2>
+<div class="stoplist" style="width:480px">
+<p class="stop-done">1 · Madrid</p>
+<p class="stop-done">2 · Santiago de Compostela</p>
+<p class="stop-done">3 · Barcelona</p>
+<p class="stop-done">4 · Palma de Mallorca</p>
+<p class="stop-now">→ 5 · Valencia</p>
+<p class="stop">6 · Granada</p>
+<p class="stop">7 · Sevilla</p>
+<p class="stop">8 · Tenerife</p>
+</div>
+<aside>HABLA: ANTON
+• Breve repaso: acabamos de ver Palma de Mallorca.
+• Señalar la chincheta: la próxima parada es Valencia (Comunitat Valenciana).
+• Clic → zoom en el destino.</aside>
+</section>
+<section data-id="valencia" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Valencia" style="left:-1740px; top:-819px; width:3420px; height:2908px">
+<p data-magic="p-valencia" class="pill now" style="left:550px; top:501px">5 · Valencia</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<div class="panel">
+<p class="eyebrow">PARADA 5 · COMUNITAT VALENCIANA</p>
+<h2>Valencia</h2>
+<div class="tags"><p class="tag">Turismo urbano</p><p class="tag">Gastronomía</p><p class="tag">Fiestas</p></div>
+<img class="foto" src="img/643a2ad4b62ac0edcb95a80eb1aec899.jpg" alt="Palau de les Arts en la Ciudad de las Artes y las Ciencias de Valencia">
+<ul class="bul"><li>Ciudad de las Artes y las Ciencias, Oceanogràfic y Bioparc.</li><li>Las Fallas en marzo: Patrimonio Cultural Inmaterial (UNESCO, 2016).</li><li>La paella valenciana viene de aquí, de la zona de la Albufera.</li></ul>
+<div class="datobox"><p class="dato"><b>Dato:</b> Valencia fue Capital Verde Europea en 2024, un ejemplo de ciudad sostenible.</p></div>
+</div>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot on"></div><div class="dot"></div></div>
+<aside>HABLA: ANTON
+• «Quinta parada: Valencia.»
+• La Ciudad de las Artes y las Ciencias, del arquitecto Santiago Calatrava, con el Oceanogràfic. Y el Bioparc, un zoo moderno.
+• Las Fallas: en marzo se queman enormes figuras en la calle; son Patrimonio Cultural Inmaterial de la UNESCO.
+• Gastronomía: la paella valenciana original es de la zona de la Albufera.
+• Dato: Capital Verde Europea 2024.
+• Clic en la flecha → más lugares de Valencia.</aside>
+</section>
+<section data-id="valencia2" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Valencia" style="left:-1740px; top:-819px; width:3420px; height:2908px">
+<p data-magic="p-valencia" class="pill now" style="left:550px; top:501px">5 · Valencia</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<div class="panel swipe">
+<p class="eyebrow">PARADA 5 · LUGAR 2 DE 2</p>
+<h2>La Albufera</h2>
+<p class="sightcat">Parque natural · Sur de Valencia</p>
+<img class="foto" src="img/453840e784f5b81e811c2aaa30453ca9.jpg" alt="Atardecer en el lago de la Albufera">
+<p class="desc">Gran lago rodeado de arrozales, a unos 10 km de Valencia.</p>
+<ul class="bul"><li>Dar un paseo en barca al atardecer.</li><li>Comer una paella en El Palmar.</li></ul>
+<div style="flex:1"></div>
+<div class="datobox"><p class="dato"><b>Dato:</b> Sin los arrozales de la Albufera no existiría la paella.</p></div>
+</div>
+<p class="navbtn" style="left:932px">‹</p>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot"></div><div class="dot on"></div></div>
+<aside>HABLA: ANTON
+• «Para terminar: La Albufera, un parque natural muy cerca de la ciudad.»
+• Es un lago rodeado de arrozales.
+• Lo típico: paseo en barca al atardecer y paella en El Palmar.
+• Transición: «Ahora bajamos al sur, a Andalucía. Liem, ¡te toca!»
+• Clic → volvemos al mapa de España.</aside>
+</section>
+<section data-id="mapa5" lang="es" class="sea" data-transition="magic" style="gap:14px">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España con chinchetas en las ocho paradas de la ruta" style="left:650px; top:56px; width:1140px; height:969px">
+<p data-magic="p-madrid" class="pill done" style="left:1171px; top:386px">1 · Madrid</p>
+<p data-magic="p-santiago" class="pill done" style="left:808px; top:145px">2 · Santiago</p>
+<p data-magic="p-barcelona" class="pill done" style="left:1612px; top:291px">3 · Barcelona</p>
+<p data-magic="p-palma" class="pill done" style="left:1648px; top:469px">4 · Palma</p>
+<p data-magic="p-valencia" class="pill done" style="left:1179px; top:479px">5 · Valencia</p>
+<p data-magic="p-granada" class="pill now" style="left:1179px; top:703px">6 · Granada</p>
+<p data-magic="p-sevilla" class="pill" style="left:772px; top:683px">7 · Sevilla</p>
+<p data-magic="p-tenerife" class="pill" style="left:780px; top:916px">8 · Tenerife</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<p class="eyebrow">NUESTRA RUTA · PARADA 6 DE 8</p>
+<p class="cap" style="margin-top:12px">Próxima parada:</p>
+<h2 style="width:480px">Granada</h2>
+<div class="stoplist" style="width:480px">
+<p class="stop-done">1 · Madrid</p>
+<p class="stop-done">2 · Santiago de Compostela</p>
+<p class="stop-done">3 · Barcelona</p>
+<p class="stop-done">4 · Palma de Mallorca</p>
+<p class="stop-done">5 · Valencia</p>
+<p class="stop-now">→ 6 · Granada</p>
+<p class="stop">7 · Sevilla</p>
+<p class="stop">8 · Tenerife</p>
+</div>
+<aside>HABLA: LIEM
+• Breve repaso: acabamos de ver Valencia.
+• Señalar la chincheta: la próxima parada es Granada (Andalucía).
+• Clic → zoom en el destino.</aside>
+</section>
+<section data-id="granada" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Granada" style="left:-1015px; top:-1492px; width:3420px; height:2908px">
+<p data-magic="p-granada" class="pill now" style="left:550px; top:501px">6 · Granada</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<div class="panel">
+<p class="eyebrow">PARADA 6 · ANDALUCÍA</p>
+<h2>Granada</h2>
+<div class="tags"><p class="tag">Turismo cultural</p><p class="tag">Patrimonio</p></div>
+<img class="foto" src="img/a6574ebd680b98ab6b0d103b25a1ab69.jpg" alt="La Alhambra de Granada al atardecer">
+<ul class="bul"><li>La Alhambra: palacio nazarí, Patrimonio Mundial desde 1984.</li><li>El Albaicín: el antiguo barrio árabe, con vistas a la Alhambra.</li><li>Sierra Nevada: se puede esquiar y bajar a la playa el mismo día.</li></ul>
+<div class="datobox"><p class="dato"><b>Dato:</b> la Alhambra limita las entradas diarias: hay que reservar con antelación (control del aforo).</p></div>
+</div>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot on"></div><div class="dot"></div></div>
+<aside>HABLA: LIEM
+• «Sexta parada: Granada.»
+• La Alhambra es el monumento estrella: un palacio de los reyes nazaríes (época musulmana). Patrimonio Mundial desde 1984.
+• El Albaicín: el barrio árabe; desde el mirador de San Nicolás se ve la Alhambra.
+• Curiosidad: con Sierra Nevada al lado se puede esquiar por la mañana y estar en la playa por la tarde.
+• Sostenibilidad: la Alhambra limita las entradas por día; hay que reservar.
+• Clic en la flecha → más lugares de Granada.</aside>
+</section>
+<section data-id="granada2" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Granada" style="left:-1015px; top:-1492px; width:3420px; height:2908px">
+<p data-magic="p-granada" class="pill now" style="left:550px; top:501px">6 · Granada</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<div class="panel swipe">
+<p class="eyebrow">PARADA 6 · LUGAR 2 DE 2</p>
+<h2>Patio de los Leones</h2>
+<p class="sightcat">Palacios Nazaríes · Alhambra</p>
+<img class="foto" src="img/8d3fd11e894b61fb570ba2d5c506706f.jpg" alt="Fuente de los leones en la Alhambra">
+<p class="desc">Una fuente con doce leones de mármol en el corazón de la Alhambra.</p>
+<ul class="bul"><li>Ver los arcos y las decoraciones.</li><li>Leer los poemas árabes en las paredes.</li></ul>
+<div style="flex:1"></div>
+<div class="datobox"><p class="dato"><b>Dato:</b> La entrada tiene hora fija: ¡hay que ser puntual!</p></div>
+</div>
+<p class="navbtn" style="left:932px">‹</p>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot"></div><div class="dot on"></div></div>
+<aside>HABLA: LIEM
+• «Dentro de la Alhambra está el Patio de los Leones.»
+• Una fuente con doce leones de mármol y 124 columnas.
+• Las paredes tienen poemas en árabe.
+• Dato: la entrada tiene hora fija; ¡hay que ser puntual!
+• Transición: «Seguimos en Andalucía: Anton nos lleva a Sevilla.»
+• Clic → volvemos al mapa de España.</aside>
+</section>
+<section data-id="mapa6" lang="es" class="sea" data-transition="magic" style="gap:14px">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España con chinchetas en las ocho paradas de la ruta" style="left:650px; top:56px; width:1140px; height:969px">
+<p data-magic="p-madrid" class="pill done" style="left:1171px; top:386px">1 · Madrid</p>
+<p data-magic="p-santiago" class="pill done" style="left:808px; top:145px">2 · Santiago</p>
+<p data-magic="p-barcelona" class="pill done" style="left:1612px; top:291px">3 · Barcelona</p>
+<p data-magic="p-palma" class="pill done" style="left:1648px; top:469px">4 · Palma</p>
+<p data-magic="p-valencia" class="pill done" style="left:1179px; top:479px">5 · Valencia</p>
+<p data-magic="p-granada" class="pill done" style="left:1179px; top:703px">6 · Granada</p>
+<p data-magic="p-sevilla" class="pill now" style="left:772px; top:683px">7 · Sevilla</p>
+<p data-magic="p-tenerife" class="pill" style="left:780px; top:916px">8 · Tenerife</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<p class="eyebrow">NUESTRA RUTA · PARADA 7 DE 8</p>
+<p class="cap" style="margin-top:12px">Próxima parada:</p>
+<h2 style="width:480px">Sevilla</h2>
+<div class="stoplist" style="width:480px">
+<p class="stop-done">1 · Madrid</p>
+<p class="stop-done">2 · Santiago de Compostela</p>
+<p class="stop-done">3 · Barcelona</p>
+<p class="stop-done">4 · Palma de Mallorca</p>
+<p class="stop-done">5 · Valencia</p>
+<p class="stop-done">6 · Granada</p>
+<p class="stop-now">→ 7 · Sevilla</p>
+<p class="stop">8 · Tenerife</p>
+</div>
+<aside>HABLA: ANTON
+• Breve repaso: acabamos de ver Granada.
+• Señalar la chincheta: la próxima parada es Sevilla (Andalucía).
+• Clic → zoom en el destino.</aside>
+</section>
+<section data-id="sevilla" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Sevilla" style="left:-478px; top:-1430px; width:3420px; height:2908px">
+<p data-magic="p-sevilla" class="pill now" style="left:550px; top:501px">7 · Sevilla</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<div class="panel">
+<p class="eyebrow">PARADA 7 · ANDALUCÍA</p>
+<h2>Sevilla</h2>
+<div class="tags"><p class="tag">Turismo cultural</p><p class="tag">Fiestas</p></div>
+<img class="foto" src="img/e8df4ac109547fa21ba3eb7cedadea14.jpg" alt="Plaza de España de Sevilla al atardecer">
+<ul class="bul"><li>Plaza de España: construida para la Exposición Iberoamericana de 1929.</li><li>La Catedral con la Giralda y el Real Alcázar (UNESCO, 1987).</li><li>Semana Santa, Feria de Abril y flamenco.</li></ul>
+<div class="datobox"><p class="dato"><b>Dato:</b> la Plaza de España sale en «Star Wars: Episodio II»: también existe el turismo de cine.</p></div>
+</div>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot on"></div><div class="dot"></div></div>
+<aside>HABLA: ANTON
+• «Séptima parada: Sevilla, la foto de nuestra portada.»
+• La Plaza de España se construyó para la Exposición Iberoamericana de 1929.
+• La Catedral, con su torre la Giralda, y el Real Alcázar son Patrimonio Mundial.
+• Fiestas: la Semana Santa y la Feria de Abril; y el flamenco, que es típico de Andalucía.
+• Curiosidad: la plaza aparece en Star Wars: turismo de cine.
+• Clic en la flecha → más lugares de Sevilla.</aside>
+</section>
+<section data-id="sevilla2" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Sevilla" style="left:-478px; top:-1430px; width:3420px; height:2908px">
+<p data-magic="p-sevilla" class="pill now" style="left:550px; top:501px">7 · Sevilla</p>
+<p class="habla anton" data-magic="habla">Habla: Anton</p>
+<div class="panel swipe">
+<p class="eyebrow">PARADA 7 · LUGAR 2 DE 2</p>
+<h2>Real Alcázar</h2>
+<p class="sightcat">Palacio · Centro de Sevilla</p>
+<img class="foto" src="img/09cd50bcdf0e177fe636d7a6c28cc801.jpg" alt="Patio de las Doncellas en el Real Alcázar">
+<p class="desc">Palacio mudéjar que la familia real todavía usa.</p>
+<ul class="bul"><li>Ver el Patio de las Doncellas.</li><li>Pasear por los jardines.</li></ul>
+<div style="flex:1"></div>
+<div class="datobox"><p class="dato"><b>Dato:</b> Aquí se grabó «Juego de Tronos» (Dorne).</p></div>
+</div>
+<p class="navbtn" style="left:932px">‹</p>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot"></div><div class="dot on"></div></div>
+<aside>HABLA: ANTON
+• «Justo al lado está el Real Alcázar.»
+• Es un palacio mudéjar: mezcla de arte cristiano e islámico.
+• La familia real todavía lo usa.
+• Dato: aquí se grabó «Juego de Tronos»: otra vez turismo de cine.
+• Transición: «Última parada: nos vamos lejos, a las Islas Canarias. Liem…»
+• Clic → volvemos al mapa de España.</aside>
+</section>
+<section data-id="mapa7" lang="es" class="sea" data-transition="magic" style="gap:14px">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España con chinchetas en las ocho paradas de la ruta" style="left:650px; top:56px; width:1140px; height:969px">
+<p data-magic="p-madrid" class="pill done" style="left:1171px; top:386px">1 · Madrid</p>
+<p data-magic="p-santiago" class="pill done" style="left:808px; top:145px">2 · Santiago</p>
+<p data-magic="p-barcelona" class="pill done" style="left:1612px; top:291px">3 · Barcelona</p>
+<p data-magic="p-palma" class="pill done" style="left:1648px; top:469px">4 · Palma</p>
+<p data-magic="p-valencia" class="pill done" style="left:1179px; top:479px">5 · Valencia</p>
+<p data-magic="p-granada" class="pill done" style="left:1179px; top:703px">6 · Granada</p>
+<p data-magic="p-sevilla" class="pill done" style="left:772px; top:683px">7 · Sevilla</p>
+<p data-magic="p-tenerife" class="pill now" style="left:780px; top:916px">8 · Tenerife</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<p class="eyebrow">NUESTRA RUTA · PARADA 8 DE 8</p>
+<p class="cap" style="margin-top:12px">Próxima parada:</p>
+<h2 style="width:480px">Tenerife</h2>
+<div class="stoplist" style="width:480px">
+<p class="stop-done">1 · Madrid</p>
+<p class="stop-done">2 · Santiago de Compostela</p>
+<p class="stop-done">3 · Barcelona</p>
+<p class="stop-done">4 · Palma de Mallorca</p>
+<p class="stop-done">5 · Valencia</p>
+<p class="stop-done">6 · Granada</p>
+<p class="stop-done">7 · Sevilla</p>
+<p class="stop-now">→ 8 · Tenerife</p>
+</div>
+<aside>HABLA: LIEM
+• Breve repaso: acabamos de ver Sevilla.
+• Señalar la chincheta: la próxima parada es Tenerife (Canarias).
+• Clic → zoom en el destino.</aside>
+</section>
+<section data-id="tenerife" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Tenerife" style="left:182px; top:-2129px; width:3420px; height:2908px">
+<p data-magic="p-tenerife" class="pill now" style="left:550px; top:501px">8 · Tenerife</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<div class="panel">
+<p class="eyebrow">PARADA 8 · CANARIAS</p>
+<h2>Tenerife</h2>
+<div class="tags"><p class="tag">Naturaleza</p><p class="tag">Turismo activo</p><p class="tag">Sol todo el año</p></div>
+<img class="foto" src="img/79c1be1f1cb4fb25f52de6cb006fc79d.jpg" alt="El Teide y paisaje volcánico en Tenerife">
+<ul class="bul"><li>Parque Nacional del Teide: Patrimonio Mundial (UNESCO, 2007).</li><li>El Teide (3.715 m) es la montaña más alta de España.</li><li>Senderismo, observación de estrellas y playas de arena volcánica.</li></ul>
+<div class="datobox"><p class="dato"><b>Dato:</b> en 2024 miles de personas protestaron en las islas con el lema «Canarias tiene un límite».</p></div>
+</div>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot on"></div><div class="dot"></div></div>
+<aside>HABLA: LIEM
+• «Última parada: Tenerife, en las Islas Canarias, en el océano Atlántico, cerca de África.»
+• El Parque Nacional del Teide es Patrimonio Mundial desde 2007.
+• El Teide, un volcán de 3.715 m, es la montaña más alta de España.
+• Turismo activo y de naturaleza: senderismo, ver las estrellas, playas negras. Y sol todo el año.
+• Canarias recibió 14,2 millones de turistas internacionales hasta noviembre de 2025. Pero también aquí hay problemas: en 2024 hubo grandes protestas con el lema «Canarias tiene un límite».
+• Clic en la flecha → más lugares de Tenerife.</aside>
+</section>
+<section data-id="tenerife2" lang="es" class="sea" data-transition="magic">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España ampliado en Tenerife" style="left:182px; top:-2129px; width:3420px; height:2908px">
+<p data-magic="p-tenerife" class="pill now" style="left:550px; top:501px">8 · Tenerife</p>
+<p class="habla" data-magic="habla">Habla: Liem</p>
+<div class="panel swipe">
+<p class="eyebrow">PARADA 8 · LUGAR 2 DE 2</p>
+<h2>Los Gigantes</h2>
+<p class="sightcat">Acantilados · Oeste de Tenerife</p>
+<img class="foto" src="img/c0e5ab3f66f2710af55fef9cc85aa308.jpg" alt="Acantilados de Los Gigantes en Tenerife">
+<p class="desc">Acantilados que caen en vertical al mar, de hasta unos 600 metros.</p>
+<ul class="bul"><li>Hacer una excursión en barco.</li><li>Ver ballenas piloto y delfines.</li></ul>
+<div style="flex:1"></div>
+<div class="datobox"><p class="dato"><b>Dato:</b> Las ballenas piloto viven aquí todo el año.</p></div>
+</div>
+<p class="navbtn" style="left:932px">‹</p>
+<p class="navbtn" style="left:1756px">›</p>
+<div class="dots"><div class="dot"></div><div class="dot on"></div></div>
+<aside>HABLA: LIEM
+• «Para terminar: Los Gigantes.»
+• Son acantilados enormes, de hasta unos 600 metros.
+• En barco se pueden ver ballenas piloto y delfines.
+• Importante: elegir empresas responsables que respeten a los animales.
+• Transición: «Y con esto terminamos nuestra ruta.»
+• Clic → volvemos al mapa de España.</aside>
+</section>
+<section data-id="mapa8" lang="es" class="sea" data-transition="fade" style="gap:14px">
+<img data-magic="mapa" class="mapimg" src="img/mapa-espana.svg" alt="Mapa de España con chinchetas en las ocho paradas de la ruta" style="left:650px; top:56px; width:1140px; height:969px">
+<p data-magic="p-madrid" class="pill done" style="left:1171px; top:386px">1 · Madrid</p>
+<p data-magic="p-santiago" class="pill done" style="left:808px; top:145px">2 · Santiago</p>
+<p data-magic="p-barcelona" class="pill done" style="left:1612px; top:291px">3 · Barcelona</p>
+<p data-magic="p-palma" class="pill done" style="left:1648px; top:469px">4 · Palma</p>
+<p data-magic="p-valencia" class="pill done" style="left:1179px; top:479px">5 · Valencia</p>
+<p data-magic="p-granada" class="pill done" style="left:1179px; top:703px">6 · Granada</p>
+<p data-magic="p-sevilla" class="pill done" style="left:772px; top:683px">7 · Sevilla</p>
+<p data-magic="p-tenerife" class="pill done" style="left:780px; top:916px">8 · Tenerife</p>
+<p class="habla ambos" data-magic="habla">Hablan: Liem y Anton</p>
+<p class="eyebrow">NUESTRA RUTA · 8 DE 8</p>
+<p class="cap" style="margin-top:12px">Del Atlántico al Mediterráneo:</p>
+<h2 style="width:480px">¡Ruta completa!</h2>
+<div class="stoplist" style="width:480px">
+<p class="stop-done">1 · Madrid</p>
+<p class="stop-done">2 · Santiago de Compostela</p>
+<p class="stop-done">3 · Barcelona</p>
+<p class="stop-done">4 · Palma de Mallorca</p>
+<p class="stop-done">5 · Valencia</p>
+<p class="stop-done">6 · Granada</p>
+<p class="stop-done">7 · Sevilla</p>
+<p class="stop-done">8 · Tenerife</p>
+</div>
+<aside>HABLAN: LIEM Y ANTON
+• Liem: «Hemos visto ocho destinos muy diferentes.»
+• Anton: «Cultura en Madrid, Granada y Sevilla; fe en Santiago; playa en Mallorca; naturaleza en Tenerife.»
+• Liem: «Pero el turismo no solo trae cosas buenas… Vamos a ver la economía.»</aside>
+</section>
+<section data-id="ventajas" lang="es" data-transition="fade">
+<p class="habla anton">Habla: Anton</p>
+<p class="eyebrow">IMPACTO ECONÓMICO</p>
+<h2>Ventajas del turismo</h2>
+<div class="grid3" style="flex:1"><div class="card rise" style="--i:0"><p class="num">+</p><h3>Crea puestos de trabajo</h3><p class="cap">Hostelería, transporte, comercio.</p></div><div class="card rise" style="--i:1"><p class="num">+</p><h3>Genera ingresos</h3><p class="cap">Aumenta el PIB y la recaudación.</p></div><div class="card rise" style="--i:2"><p class="num">+</p><h3>Apoya a los pequeños negocios</h3><p class="cap">Bares, tiendas, guías locales.</p></div><div class="card rise" style="--i:3"><p class="num">+</p><h3>Desarrolla zonas menos conocidas</h3><p class="cap">Por ejemplo, gracias al turismo rural.</p></div><div class="card rise" style="--i:4"><p class="num">+</p><h3>Intercambio cultural</h3><p class="cap">Conserva tradiciones, fiestas y patrimonio.</p></div><div class="card-dark rise" style="--i:5; justify-content:center"><p class="big" style="color:#E8B341">13 %</p><p class="cap" style="color:#D3D9E6">del PIB español en 2025</p></div></div>
+<aside>HABLA: ANTON
+• «El turismo es el motor de la economía española. ¿Cuáles son las ventajas?»
+• Crea muchos puestos de trabajo: hoteles, restaurantes, transporte, tiendas.
+• Genera ingresos para el país: aproximadamente el 13 % del PIB.
+• Apoya a los pequeños negocios: el bar de la esquina, el guía local.
+• Ayuda a desarrollar zonas rurales que antes tenían poca economía.
+• Intercambio cultural: las tradiciones y monumentos se conservan porque interesan a los turistas.
+• Transición: «Pero hay otra cara de la moneda… Liem.»</aside>
+</section>
+<section data-id="desventajas" lang="es" class="sand" data-transition="fade">
+<p class="habla">Habla: Liem</p>
+<p class="eyebrow">LA OTRA CARA</p>
+<h2>Desventajas del turismo</h2>
+<div class="grid3" style="flex:1"><div class="card rise" style="--i:0"><p class="num">−</p><h3>Masificación</h3><p class="cap">Demasiada gente en los centros de las ciudades.</p></div><div class="card rise" style="--i:1"><p class="num">−</p><h3>Basura y contaminación</h3><p class="cap">Más residuos, tráfico y emisiones de CO2.</p></div><div class="card rise" style="--i:2"><p class="num">−</p><h3>Daño al medio ambiente</h3><p class="cap">Costas construidas y presión sobre la naturaleza.</p></div><div class="card rise" style="--i:3"><p class="num">−</p><h3>Crisis de vivienda y de agua</h3><p class="cap">Alquileres caros y escasez de agua en verano.</p></div><div class="card rise" style="--i:4"><p class="num">−</p><h3>Dependencia y precariedad</h3><p class="cap">Trabajos temporales y malas condiciones laborales.</p></div><div class="card-dark rise" style="--i:5; background:#A63D27; justify-content:center"><h3 style="color:#F7F1E6; font-size:44px; font-family:'DM Serif Display', Georgia, serif; font-weight:400">¿Compensan las ventajas?</h3></div></div>
+<aside>HABLA: LIEM
+• «El turismo también tiene desventajas.»
+• Masificación: en verano los centros de Barcelona o Palma están llenos.
+• Más basura, más tráfico, más contaminación (aviones, cruceros).
+• Daño al medio ambiente: muchas costas están completamente construidas.
+• Vivienda: muchos pisos se alquilan a turistas, y los alquileres suben para los vecinos. Además falta agua en verano.
+• Dependencia: la economía depende mucho del turismo y muchos trabajos son temporales o mal pagados.
+• Pregunta al público: «¿Qué pensáis vosotros: compensan las ventajas?» (esperar 2–3 respuestas).</aside>
+</section>
+<section data-id="turismofobia" lang="es" class="terra" data-transition="fade">
+<p class="habla claro">Habla: Liem</p>
+<p class="eyebrow-paper">TURISMOFOBIA</p>
+<h2 style="width:1500px">Rechazo de la población local hacia el turismo de masas</h2>
+<div class="row" style="margin-top:12px">
+<div style="flex:1; display:flex; flex-direction:column; gap:16px" class="rise">
+<h3 style="color:#F7F1E6">Causas</h3>
+<ul class="bul-light"><li>El ruido en los barrios</li><li>Los alquileres caros</li><li>Las aglomeraciones</li></ul>
+</div>
+<div style="flex:1; display:flex; flex-direction:column; gap:16px; --i:2" class="rise">
+<h3 style="color:#F7F1E6">Protestas en 2024</h3>
+<ul class="bul-light"><li>Barcelona: vecinos con pistolas de agua</li><li>Mallorca: «Menys turisme, més vida»</li><li>Canarias: «Canarias tiene un límite»</li></ul>
+</div>
+</div>
+<div style="flex:1"></div>
+<p class="rise" style="--i:3; font-family:'DM Serif Display', Georgia, serif; font-size:44px; line-height:1.25; color:#F7F1E6; border-left:8px solid #E8B341; padding-left:32px; width:1400px">La protesta no es contra los turistas como personas, sino contra el modelo del turismo de masas.</p>
+<aside>HABLA: LIEM
+• «Todo esto lleva a un fenómeno nuevo: la turismofobia.»
+• Definición: el rechazo de la población local hacia el turismo de masas.
+• Las causas: el ruido, los alquileres caros y las aglomeraciones.
+• En 2024 hubo protestas en muchos lugares: en Barcelona algunos manifestantes mojaron a turistas con pistolas de agua.
+• En Mallorca el lema era «Menys turisme, més vida»; en Canarias, «Canarias tiene un límite».
+• Importante: la gente no está contra los turistas como personas, sino contra el modelo de turismo de masas.
+• Transición: «¿Qué se puede hacer? Anton…»</aside>
+</section>
+<section data-id="sostenibilidad" lang="es" data-transition="fade">
+<p class="habla anton">Habla: Anton</p>
+<p class="eyebrow">SOSTENIBILIDAD</p>
+<h2>¿Cómo puede ser el turismo más sostenible?</h2>
+<div class="grid2" style="flex:1; grid-template-rows:1fr 1fr"><div class="card rise" style="--i:0"><p class="num">01</p><h3>Limitar los pisos turísticos</h3><p class="cap">Barcelona: unas 10.000 licencias caducan en 2028.</p></div><div class="card rise" style="--i:1"><p class="num">02</p><h3>Tasas turísticas</h3><p class="cap">Cataluña y Baleares cobran un impuesto por noche.</p></div><div class="card rise" style="--i:2"><p class="num">03</p><h3>Controlar el aforo</h3><p class="cap">Entradas limitadas, p. ej. en la Alhambra o el Teide.</p></div><div class="card rise" style="--i:3"><p class="num">04</p><h3>Desestacionalizar</h3><p class="cap">Viajar fuera del verano y descubrir zonas rurales.</p></div></div>
+<p class="lead rise" style="--i:4">Objetivo del Gobierno: crecer con una «triple sostenibilidad»: económica, social y ambiental.</p>
+<aside>HABLA: ANTON
+• «Hay varias ideas para un turismo más sostenible.»
+• Limitar los pisos turísticos: Barcelona no va a renovar unas 10.000 licencias en 2028 para que vuelvan a ser viviendas.
+• Tasas turísticas: los turistas pagan un impuesto por cada noche; con ese dinero se financian servicios públicos.
+• Controlar el aforo: en la Alhambra o en el pico del Teide solo puede entrar un número limitado de personas.
+• Desestacionalizar: repartir a los turistas durante todo el año y en más regiones, no solo en la costa en agosto.
+• El Gobierno habla de «triple sostenibilidad»: económica, social y ambiental.</aside>
+</section>
+<section data-id="conclusion" lang="es" class="dark" data-transition="fade">
+<p class="habla claro">Habla: Liem</p>
+<p class="eyebrow-light">CONCLUSIÓN</p>
+<h2 style="width:1500px">El turismo es el motor de España… y también un reto</h2>
+<div class="grid3" style="flex:1"><div class="card-dark rise" style="--i:0"><p class="big" style="color:#E8B341">1</p><p style="font-size:32px; line-height:1.35; color:#F7F1E6">Récord: casi 97 millones de turistas internacionales en 2025.</p></div><div class="card-dark rise" style="--i:1"><p class="big" style="color:#E8B341">2</p><p style="font-size:32px; line-height:1.35; color:#F7F1E6">Mucha variedad: cultura, playa, naturaleza y fe.</p></div><div class="card-dark rise" style="--i:2"><p class="big" style="color:#E8B341">3</p><p style="font-size:32px; line-height:1.35; color:#F7F1E6">El reto: menos masificación y más sostenibilidad.</p></div></div>
+<p class="lead-light rise" style="--i:3; font-size:44px; font-family:'DM Serif Display', Georgia, serif; color:#E8B341">Y vosotros, ¿qué tipo de turistas sois?</p>
+<aside>HABLA: LIEM
+• «Para terminar, tres ideas principales.»
+• Uno: España bate récords; casi 97 millones de turistas en 2025.
+• Dos: hay turismo para todos los gustos: cultura, playa, naturaleza, religión.
+• Tres: el gran reto del futuro es un turismo sostenible que también sea bueno para la gente que vive allí.
+• Pregunta al público: «¿Qué tipo de turistas sois vosotros?» (1–2 respuestas).
+• Transición: «Y ahora… ¡vamos a ver si habéis escuchado bien!»</aside>
+</section>
+<section data-id="quiz" lang="es" class="sand" data-transition="fade" style="justify-content:center">
+<p class="habla ambos">Hablan: Liem y Anton</p>
+<p class="eyebrow">PARA TERMINAR</p>
+<h1 class="rise">¡Mini-quiz!</h1>
+<p class="lead rise" style="--i:1; width:1300px">6 preguntas. Levantad la mano o mostrad la respuesta con los dedos: 1 = A, 2 = B, 3 = C, 4 = D.</p>
+<aside>HABLAN: LIEM Y ANTON
+• Anton: «Ahora os toca a vosotros.»
+• Liem: explicar las reglas: A = un dedo, B = dos, C = tres, D = cuatro.
+• Leemos la pregunta, contamos hasta tres y todos muestran la respuesta. Después clic para ver la solución.
+• Nos turnamos: Liem lee las preguntas impares, Anton las pares.</aside>
+</section>
+<section data-id="q1" lang="es" data-transition="fade">
+<p class="habla">Habla: Liem</p>
+<p class="eyebrow">MINI-QUIZ · PREGUNTA 1 DE 6</p>
+<h2 style="width:1600px">¿Cuántos turistas internacionales visitaron España en 2025?</h2>
+<div class="grid2" style="flex:1"><div class="opt"><p class="letter">A</p><p class="opttext">Unos 48 millones</p></div><div class="opt"><p class="letter">B</p><p class="opttext">Unos 72 millones</p></div><div class="opt"><p class="letter">C</p><p class="opttext">Casi 97 millones</p><p class="okbadge fragment" data-fragment-index="1">¡Correcta!</p></div><div class="opt"><p class="letter">D</p><p class="opttext">Unos 150 millones</p></div></div>
+<p class="explica fragment" data-fragment-index="1"><b>Solución C:</b> Casi 97 millones (96,8 M): récord histórico, según el INE.</p>
+<aside>HABLA: LIEM
+• Leer la pregunta y las cuatro opciones en voz alta.
+• «Contamos hasta tres… ¡uno, dos, tres!» y el público muestra la respuesta con los dedos.
+• Clic → aparece la solución: C) Casi 97 millones.
+• Explicar en una frase: Casi 97 millones (96,8 M): récord histórico, según el INE.</aside>
+</section>
+<section data-id="q2" lang="es" data-transition="fade">
+<p class="habla anton">Habla: Anton</p>
+<p class="eyebrow">MINI-QUIZ · PREGUNTA 2 DE 6</p>
+<h2 style="width:1600px">¿En qué ciudad termina el Camino de Santiago?</h2>
+<div class="grid2" style="flex:1"><div class="opt"><p class="letter">A</p><p class="opttext">Madrid</p></div><div class="opt"><p class="letter">B</p><p class="opttext">Santiago de Compostela</p><p class="okbadge fragment" data-fragment-index="1">¡Correcta!</p></div><div class="opt"><p class="letter">C</p><p class="opttext">Granada</p></div><div class="opt"><p class="letter">D</p><p class="opttext">Sevilla</p></div></div>
+<p class="explica fragment" data-fragment-index="1"><b>Solución B:</b> En Santiago de Compostela, en la catedral con la tumba del apóstol.</p>
+<aside>HABLA: ANTON
+• Leer la pregunta y las cuatro opciones en voz alta.
+• «Contamos hasta tres… ¡uno, dos, tres!» y el público muestra la respuesta con los dedos.
+• Clic → aparece la solución: B) Santiago de Compostela.
+• Explicar en una frase: En Santiago de Compostela, en la catedral con la tumba del apóstol.</aside>
+</section>
+<section data-id="q3" lang="es" data-transition="fade">
+<p class="habla">Habla: Liem</p>
+<p class="eyebrow">MINI-QUIZ · PREGUNTA 3 DE 6</p>
+<h2 style="width:1600px">¿Cuál es la montaña más alta de España?</h2>
+<div class="grid2" style="flex:1"><div class="opt"><p class="letter">A</p><p class="opttext">El Mulhacén</p></div><div class="opt"><p class="letter">B</p><p class="opttext">El Aneto</p></div><div class="opt"><p class="letter">C</p><p class="opttext">El Teide</p><p class="okbadge fragment" data-fragment-index="1">¡Correcta!</p></div><div class="opt"><p class="letter">D</p><p class="opttext">El Naranjo de Bulnes</p></div></div>
+<p class="explica fragment" data-fragment-index="1"><b>Solución C:</b> El Teide, en Tenerife, con 3.715 metros.</p>
+<aside>HABLA: LIEM
+• Leer la pregunta y las cuatro opciones en voz alta.
+• «Contamos hasta tres… ¡uno, dos, tres!» y el público muestra la respuesta con los dedos.
+• Clic → aparece la solución: C) El Teide.
+• Explicar en una frase: El Teide, en Tenerife, con 3.715 metros.</aside>
+</section>
+<section data-id="q4" lang="es" data-transition="fade">
+<p class="habla anton">Habla: Anton</p>
+<p class="eyebrow">MINI-QUIZ · PREGUNTA 4 DE 6</p>
+<h2 style="width:1600px">¿Qué es la «turismofobia»?</h2>
+<div class="grid2" style="flex:1"><div class="opt"><p class="letter">A</p><p class="opttext">El miedo a volar</p></div><div class="opt"><p class="letter">B</p><p class="opttext">El rechazo local al turismo de masas</p><p class="okbadge fragment" data-fragment-index="1">¡Correcta!</p></div><div class="opt"><p class="letter">C</p><p class="opttext">Un tipo de turismo rural</p></div><div class="opt"><p class="letter">D</p><p class="opttext">Una fiesta de Valencia</p></div></div>
+<p class="explica fragment" data-fragment-index="1"><b>Solución B:</b> Es el rechazo de la población local hacia el turismo de masas.</p>
+<aside>HABLA: ANTON
+• Leer la pregunta y las cuatro opciones en voz alta.
+• «Contamos hasta tres… ¡uno, dos, tres!» y el público muestra la respuesta con los dedos.
+• Clic → aparece la solución: B) El rechazo local al turismo de masas.
+• Explicar en una frase: Es el rechazo de la población local hacia el turismo de masas.</aside>
+</section>
+<section data-id="q5" lang="es" data-transition="fade">
+<p class="habla">Habla: Liem</p>
+<p class="eyebrow">MINI-QUIZ · PREGUNTA 5 DE 6</p>
+<h2 style="width:1600px">¿Quién diseñó la Sagrada Familia?</h2>
+<div class="grid2" style="flex:1"><div class="opt"><p class="letter">A</p><p class="opttext">Pablo Picasso</p></div><div class="opt"><p class="letter">B</p><p class="opttext">Santiago Calatrava</p></div><div class="opt"><p class="letter">C</p><p class="opttext">Antoni Gaudí</p><p class="okbadge fragment" data-fragment-index="1">¡Correcta!</p></div><div class="opt"><p class="letter">D</p><p class="opttext">Diego Velázquez</p></div></div>
+<p class="explica fragment" data-fragment-index="1"><b>Solución C:</b> Antoni Gaudí. Desde 2026 es la iglesia más alta del mundo (172,5 m).</p>
+<aside>HABLA: LIEM
+• Leer la pregunta y las cuatro opciones en voz alta.
+• «Contamos hasta tres… ¡uno, dos, tres!» y el público muestra la respuesta con los dedos.
+• Clic → aparece la solución: C) Antoni Gaudí.
+• Explicar en una frase: Antoni Gaudí. Desde 2026 es la iglesia más alta del mundo (172,5 m).</aside>
+</section>
+<section data-id="q6" lang="es" data-transition="fade">
+<p class="habla anton">Habla: Anton</p>
+<p class="eyebrow">MINI-QUIZ · PREGUNTA 6 DE 6</p>
+<h2 style="width:1600px">Un viaje a un balneario para recibir un tratamiento es…</h2>
+<div class="grid2" style="flex:1"><div class="opt"><p class="letter">A</p><p class="opttext">Turismo de masas</p></div><div class="opt"><p class="letter">B</p><p class="opttext">Turismo de salud</p><p class="okbadge fragment" data-fragment-index="1">¡Correcta!</p></div><div class="opt"><p class="letter">C</p><p class="opttext">Turismo religioso</p></div><div class="opt"><p class="letter">D</p><p class="opttext">Turismo activo</p></div></div>
+<p class="explica fragment" data-fragment-index="1"><b>Solución B:</b> Turismo de salud: el objetivo es un tratamiento médico o de bienestar.</p>
+<aside>HABLA: ANTON
+• Leer la pregunta y las cuatro opciones en voz alta.
+• «Contamos hasta tres… ¡uno, dos, tres!» y el público muestra la respuesta con los dedos.
+• Clic → aparece la solución: B) Turismo de salud.
+• Explicar en una frase: Turismo de salud: el objetivo es un tratamiento médico o de bienestar.</aside>
+</section>
+<section data-id="gracias" lang="es" class="dark foot" style="justify-content:center; gap:28px">
+<img class="cover-photo fadein" src="img/e8df4ac109547fa21ba3eb7cedadea14.jpg" alt="Plaza de España de Sevilla al atardecer">
+<div class="cover-bar"></div>
+<p class="habla ambos">Hablan: Liem y Anton</p>
+<p class="eyebrow-light">¡HASTA PRONTO!</p>
+<h1 class="rise" style="width:920px">¡Muchas gracias!</h1>
+<p class="lead-light rise" style="--i:1; width:900px">¿Tenéis preguntas?</p>
+<p class="source" style="color:#D3D9E6; width:960px">Fuentes: INE (FRONTUR, EGATUR, Cuenta Satélite del Turismo), Exceltur, Ministerio de Industria y Turismo, Oficina del Peregrino, Ayuntamiento de Barcelona. Mapa: es-atlas y Natural Earth.</p>
+<aside>HABLAN: LIEM Y ANTON
+• Liem: «Muchas gracias por vuestra atención.»
+• Anton: «¿Tenéis preguntas?»
+• Si nadie pregunta, Anton puede preguntar: «¿Cuál de las ocho paradas os gustaría visitar?»</aside>
+</section>
+<section data-id="creditos" lang="es" class="sand" data-transition="fade" style="gap:28px">
+<p class="eyebrow">CRÉDITOS DE LAS FOTOS</p>
+<h2>Fotos de Wikimedia Commons</h2>
+<div class="grid2" style="gap:12px 48px">
+<p class="small">Palacio Real – Carlos Delgado, CC BY-SA 3.0</p>
+<p class="small">Estanque del Retiro – Javier Pérez Montes, CC BY-SA 4.0</p>
+<p class="small">Park Güell, el drac – Isiwal, CC BY-SA 3.0</p>
+<p class="small">Boqueria – Matti Blume, CC BY-SA 4.0</p>
+<p class="small">Botafumeiro – Luis Miguel Bugallo Sánchez, CC BY-SA 3.0</p>
+<p class="small">Puig d’Alaró, Tramuntana – H. Zell, CC BY-SA 3.0</p>
+<p class="small">Albufera – Kumarmp82, CC BY-SA 4.0</p>
+<p class="small">Patio de los Leones – Jebulon, CC0</p>
+<p class="small">Patio de las Doncellas – Benjamín Núñez González, CC BY-SA 4.0</p>
+<p class="small">Los Gigantes – Diego Delso, CC BY-SA 3.0</p>
+</div>
+<p class="small">Mapa: es-atlas y Natural Earth. Las demás fotos fueron elegidas por Liem y Anton.</p>
+<aside>Diapositiva de créditos: no hace falta presentarla, solo mostrarla al final.</aside>
+</section>
+</template>
+<div id="notes" aria-label="Notas del orador"></div>
+<nav id="bar" aria-label="Steuerung">
+<button id="b-prev" aria-label="Zurück">‹</button>
+<span id="count"></span>
+<button id="b-next" aria-label="Weiter">›</button>
+<button id="b-notes" aria-pressed="false" aria-label="Notizen">Notizen</button>
+<button id="b-full" aria-label="Vollbild">⛶</button>
+<button id="b-help" aria-label="Hilfe">?</button>
+</nav>
+<div id="help" role="dialog" aria-label="Hilfe"><div>
+<h2>Steuerung</h2>
+<kbd>→</kbd> <kbd>Leertaste</kbd> oder rechts tippen / nach links wischen: weiter<br>
+<kbd>←</kbd> oder links tippen / nach rechts wischen: zurück<br>
+<kbd>N</kbd> Sprechernotizen ein/aus &nbsp; <kbd>F</kbd> Vollbild<br>
+<kbd>Pos1</kbd> / <kbd>Ende</kbd> erste / letzte Folie<br>
+Unten antippen oder die Maus bewegen zeigt die Leiste.<br>
+Funktioniert nach dem ersten Öffnen auch offline.
+</div></div>
+<script>
+(() => {
+  'use strict';
+  const W = 1920, H = 1080;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const tpl = document.getElementById('slides').content;
+  const slides = [...tpl.children].filter(el => el.tagName === 'SECTION');
+  const viewport = document.getElementById('viewport');
+  const stage = document.getElementById('stage');
+  const countEl = document.getElementById('count');
+  const notesEl = document.getElementById('notes');
+  let scale = 1, index = -1, step = 0, current = null;
+
+  // ---------- scaling ----------
+  function fit() {
+    const vw = viewport.clientWidth, vh = viewport.clientHeight;
+    scale = Math.min(vw / W, vh / H);
+    stage.style.transform = `translate(${(vw - W * scale) / 2}px, ${(vh - H * scale) / 2}px) scale(${scale})`;
+  }
+  addEventListener('resize', fit);
+
+  // ---------- fragments ----------
+  function fragments(sec) {
+    const list = [...sec.querySelectorAll('.fragment')];
+    const groups = new Map();
+    list.forEach((el, i) => {
+      const k = el.hasAttribute('data-fragment-index') ? +el.dataset.fragmentIndex : 1000 + i;
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(el);
+    });
+    return [...groups.keys()].sort((a, b) => a - b).map(k => groups.get(k));
+  }
+  function applySteps(sec, n) {
+    fragments(sec).forEach((g, i) => g.forEach(el => el.classList.toggle('visible', i < n)));
+  }
+
+  // ---------- transitions ----------
+  const rect = el => {
+    const r = el.getBoundingClientRect(), s = stage.getBoundingClientRect();
+    return { x: (r.left - s.left) / scale, y: (r.top - s.top) / scale, w: r.width / scale, h: r.height / scale };
+  };
+
+  function magic(oldSec, newSec) {
+    const anims = [];
+    const olds = new Map([...oldSec.querySelectorAll('[data-magic]')].map(el => [el.dataset.magic, el]));
+    const matched = new Set();
+    newSec.querySelectorAll('[data-magic]').forEach(el => {
+      const o = olds.get(el.dataset.magic);
+      if (!o) return;
+      const a = rect(o), b = rect(el);
+      if (!b.w || !b.h) return;
+      matched.add(el);
+      const tf = `translate(${a.x - b.x}px, ${a.y - b.y}px) scale(${a.w / b.w}, ${a.h / b.h})`;
+      anims.push(el.animate(
+        [{ transformOrigin: '0 0', transform: tf }, { transformOrigin: '0 0', transform: 'none' }],
+        { duration: 900, easing: 'cubic-bezier(.45,0,.2,1)' }));
+    });
+    // everything else on the new slide fades in
+    [...newSec.children].forEach(el => {
+      if (matched.has(el) || el.tagName === 'ASIDE') return;
+      if ([...matched].some(m => el.contains(m))) return;
+      anims.push(el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 450, delay: 150, easing: 'ease-out', fill: 'backwards' }));
+    });
+    oldSec.remove();
+    return Promise.all(anims.map(a => a.finished.catch(() => {})));
+  }
+
+  function fade(oldSec, newSec) {
+    const a = newSec.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 500, easing: 'ease-in-out' });
+    return a.finished.catch(() => {}).then(() => oldSec.remove());
+  }
+
+  // ---------- navigation ----------
+  function settle() {
+    // finish a transition that is still running when the next click comes
+    stage.querySelectorAll(':scope > section').forEach(s => { if (s !== current) s.remove(); });
+    if (current && current.getAnimations) {
+      current.getAnimations({ subtree: true }).forEach(a => { if (!(window.CSSAnimation && a instanceof CSSAnimation) && !(window.CSSTransition && a instanceof CSSTransition)) a.finish(); });
+    }
+  }
+
+  function render(i, s, dir) {
+    settle();
+    const sec = slides[i].cloneNode(true);
+    applySteps(sec, s);
+    const old = current;
+    stage.appendChild(sec);
+    current = sec;
+    const prevIndex = index;
+    index = i; step = s;
+    if (old && !reduce && sec.animate) {
+      // A slide's data-transition says how it leaves; going back, the slide we land on decides.
+      const from = dir > 0 ? slides[prevIndex] : slides[i];
+      (from.dataset.transition === 'magic' ? magic : fade)(old, sec);
+    } else if (old) { old.remove(); }
+    update();
+  }
+
+  function update() {
+    countEl.textContent = `${index + 1} / ${slides.length}`;
+    const aside = slides[index].querySelector('aside');
+    notesEl.innerHTML = '';
+    const head = document.createElement('b');
+    head.textContent = `NOTAS · DIAPOSITIVA ${index + 1}`;
+    notesEl.append(head, document.createTextNode(aside ? aside.textContent.trim() : '—'));
+    const h = `#${index + 1}`;
+    if (location.hash !== h) history.replaceState(null, '', h);
+    // warm the next slide's images
+    const nxt = slides[index + 1];
+    if (nxt) nxt.querySelectorAll('img').forEach(im => { const p = new Image(); p.src = im.getAttribute('src'); });
+  }
+
+  function next() {
+    const groups = fragments(current);
+    if (step < groups.length) {
+      groups[step].forEach(el => el.classList.add('visible'));
+      step++;
+      return;
+    }
+    if (index < slides.length - 1) render(index + 1, 0, 1);
+  }
+  function prev() {
+    if (step > 0) {
+      step--;
+      fragments(current)[step].forEach(el => el.classList.remove('visible'));
+      return;
+    }
+    if (index > 0) render(index - 1, fragments(slides[index - 1]).length, -1);
+  }
+  function go(i) {
+    i = Math.max(0, Math.min(slides.length - 1, i));
+    if (i !== index) render(i, 0, i > index ? 1 : -1);
+  }
+
+  // ---------- input ----------
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); next(); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); prev(); }
+    else if (k === 'Home') go(0);
+    else if (k === 'End') go(slides.length - 1);
+    else if (k === 'n' || k === 'N') toggleNotes();
+    else if (k === 'f' || k === 'F') toggleFull();
+    else if (k === '?' || k === 'h' || k === 'H') document.body.classList.toggle('help');
+    else if (k === 'Escape') document.body.classList.remove('help');
+  });
+
+  let sx = 0, sy = 0, st = 0, moved = false;
+  viewport.addEventListener('pointerdown', e => { sx = e.clientX; sy = e.clientY; st = Date.now(); moved = false; });
+  viewport.addEventListener('pointermove', e => { if (e.buttons && Math.abs(e.clientX - sx) > 12) moved = true; });
+  viewport.addEventListener('pointerup', e => {
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); return; }
+    if (moved || Date.now() - st > 600) return;
+    if (document.body.classList.contains('help')) { document.body.classList.remove('help'); return; }
+    // the round ‹ › buttons on the city slides work too
+    const btn = e.target.closest && e.target.closest('.navbtn');
+    if (btn) { btn.textContent.trim() === '‹' ? prev() : next(); return; }
+    e.clientX < innerWidth * 0.3 ? prev() : next();
+  });
+
+  // controls
+  let uiTimer;
+  function showUI() {
+    document.body.classList.add('ui');
+    clearTimeout(uiTimer);
+    uiTimer = setTimeout(() => document.body.classList.remove('ui'), 2600);
+  }
+  addEventListener('mousemove', showUI);
+  addEventListener('touchstart', e => { if (e.touches[0].clientY > innerHeight * 0.8) showUI(); }, { passive: true });
+  const bar = document.getElementById('bar');
+  bar.addEventListener('pointerup', e => e.stopPropagation());
+  bar.addEventListener('pointerdown', e => e.stopPropagation());
+  document.getElementById('b-prev').onclick = () => { prev(); showUI(); };
+  document.getElementById('b-next').onclick = () => { next(); showUI(); };
+  const bNotes = document.getElementById('b-notes');
+  function toggleNotes() {
+    const on = document.body.classList.toggle('notes');
+    bNotes.setAttribute('aria-pressed', on);
+  }
+  bNotes.onclick = toggleNotes;
+  notesEl.addEventListener('pointerdown', e => e.stopPropagation());
+  notesEl.addEventListener('pointerup', e => e.stopPropagation());
+  function toggleFull() {
+    const d = document, el = d.documentElement;
+    if (d.fullscreenElement || d.webkitFullscreenElement) (d.exitFullscreen || d.webkitExitFullscreen).call(d);
+    else (el.requestFullscreen || el.webkitRequestFullscreen || (() => {})).call(el);
+  }
+  const bFull = document.getElementById('b-full');
+  if (!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen)) bFull.hidden = true;
+  bFull.onclick = toggleFull;
+  document.getElementById('b-help').onclick = () => document.body.classList.toggle('help');
+
+  addEventListener('hashchange', () => { const n = parseInt(location.hash.slice(1), 10); if (n) go(n - 1); });
+
+  // ---------- start ----------
+  fit();
+  let start = parseInt(location.hash.slice(1), 10) - 1;
+  if (!(start >= 0)) start = 0;
+  const begin = () => { render(Math.min(start, slides.length - 1), 0, 0); showUI(); };
+  (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(begin);
+
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+})();
+
+</script>
+</body>
+</html>
