@@ -2,7 +2,7 @@
 
 Unsere Spanisch-Präsentation (Q2) als Web-App (PWA). Sie läuft im Browser, lässt sich auf iPad, iPhone, Android und PC installieren und funktioniert nach dem ersten Öffnen auch offline.
 
-**Link:** https://liemdo293-dot.github.io/Espa-ol-pr-si/
+**Link:** https://liemdo293-dot.github.io/Espa-ol-pr-si/ (leitet weiter auf `/docs/`)
 
 ## Bedienung
 
@@ -27,6 +27,6 @@ Eine bestimmte Folie öffnet man direkt mit `#Nummer`, z. B. `…/Espa-ol-pr-si/
 - `src/slides/` – die Folien (HTML), `src/deck.css` – das Design, `src/img/` – Fotos und Karte
 - `src/viewer.js`, `src/viewer.css` – der Präsentations-Player (Übergänge, Zoom auf der Karte, Quiz-Lösungen, Notizen)
 - `build.py` – baut daraus die fertige Seite in `docs/` (`python3 build.py`)
-- `docs/` – die veröffentlichte Seite (GitHub Pages: Branch `main`, Ordner `/docs`)
+- `docs/` – die veröffentlichte Seite; `index.html` im Hauptordner leitet dorthin weiter (GitHub Pages: Branch `main`, Ordner `/` oder `/docs`)
 
 Fotos: Wikimedia Commons (Lizenzen auf der letzten Folie) und eigene Auswahl. Karte: es-atlas und Natural Earth. Schriften: DM Sans und DM Serif Display (SIL Open Font License, siehe `src/fonts/`).
